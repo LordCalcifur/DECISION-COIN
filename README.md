@@ -1,0 +1,48 @@
+# Decision Coin
+
+A decision coin for iPhone, iPad, and desktop. Flip a coin, spin a wheel for more than two choices, or split a group into teams, in one of six hand-styled themes.
+
+## What it does
+
+- **Six coin types:** Yes / No, Symbols (pick any two of 12 symbols), Spinner (3–8 options), Gut Check, Fortune, and Team Split
+- **Modes:** flip once, best of 3, and elimination (spinner only)
+- **Six themes:** Gilded, Oracle, Pop, Copper Penny, Porcelain, and Jade, each with its own coin art, fonts, colors, and landing sound
+- **Your own coins:** create, edit, and delete coins; edit the current coin from the Edit chip under the question box
+- **History:** recent flips and per-coin totals, saved on each device (browser local storage)
+- **Installable:** works as a home-screen app with offline support when hosted over HTTPS
+
+## Project layout
+
+```
+app/                  The app itself (static files, no build step)
+  index.html          All markup, styles, and logic
+  manifest.webmanifest, sw.js   Home-screen install + offline cache
+  img/                Web-sized coin art, backgrounds, and icons
+assets/
+  generated/          Full-size images generated with Higgsfield (source art)
+  download.sh         Re-downloads the generated images
+  optimize.sh         Makes the web-sized copies in app/img/
+mockups/              Design mockups (HTML + rendered PNGs) from each round
+build-artifact.sh     Builds dist-artifact/ for publishing as a claude.ai Artifact
+```
+
+## Run it locally
+
+Any static file server works. From the project folder:
+
+```bash
+cd app && python3 -m http.server 5173
+```
+
+Then open http://localhost:5173.
+
+## Making changes
+
+- Edit `app/index.html`. Themes live in the `THEMES` object, coin types in `TYPES` and `DEFAULT_COINS`, and symbols in `SYM`.
+- After changing anything the offline cache should pick up, bump the `CACHE` name in `app/sw.js` (for example `decision-coin-v7`) so installed copies update.
+- New or changed images: put the full-size file in `assets/generated/`, add it to `assets/optimize.sh`, and run `zsh assets/optimize.sh`.
+
+## Publishing
+
+- **claude.ai Artifact:** run `zsh build-artifact.sh`, then publish `dist-artifact/index.html` with the images from `app/img/`.
+- **As a website / home-screen app:** host the `app/` folder on any HTTPS static host (GitHub Pages, Netlify, Cloudflare Pages). On iPhone or iPad, open it in Safari and choose Share → Add to Home Screen.

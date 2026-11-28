@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pop coin check</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap">
+<style>
+*{margin:0;box-sizing:border-box}
+body{font:500 14px Inter,system-ui,sans-serif;background:#e9e6e1;color:#3b3a36;padding:36px;display:flex;gap:20px}
+.c{display:flex;flex-direction:column;gap:8px;width:300px}
+.im{height:300px;border-radius:14px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.im img{width:92%}
+.chk{background:repeating-conic-gradient(#d6d3cd 0 25%,#f4f2ee 0 50%) 0 0/20px 20px}
+.lbl{position:absolute;font:700 64px Fredoka;color:#1d1a2f}
+</style></head><body>
+<div class="c"><div class="im chk"><img src="generated/coin-pop-blank-old.png"></div>Old (broken)</div>
+<div class="c"><div class="im chk"><img src="generated/coin-pop-blank.png"></div>New, transparent</div>
+<div class="c"><div class="im" style="background:#ffd23f"><img src="generated/coin-pop-blank.png"><span class="lbl">Yes</span></div>New, in the app with a label</div>
+</body></html>

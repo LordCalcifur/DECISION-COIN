@@ -1,0 +1,194 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Decision Coin mockups v3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Fredoka:wght@500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,500&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#e9e6e1;color:#2a2925;padding:56px;display:flex;gap:56px;justify-content:center;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:20px}
+.label{font:600 15px Inter;letter-spacing:.14em;text-transform:uppercase;color:#3b3a36;text-align:center}
+.label small{display:block;font:400 14px/1.4 Inter;letter-spacing:0;text-transform:none;color:#6d6a63;margin-top:6px;max-width:380px}
+.phone{width:390px;height:844px;border-radius:56px;padding:12px;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 2px #333}
+.screen{position:relative;width:100%;height:100%;border-radius:45px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:62px 24px 30px;background-size:cover;background-position:center}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:5}
+.screen>*:not(.island){position:relative;z-index:1}
+.spacer{flex:1}
+
+/* coin built from an image + optional overlay label */
+.coin{position:relative;flex:none;display:flex;align-items:center;justify-content:center}
+.coin img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 22px rgba(0,0,0,.45))}
+.coin .lab{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.coin .wheel{position:absolute;inset:15.5%;border-radius:50%;overflow:hidden}
+.coin .wheel svg{width:100%;height:100%}
+.cshadow{width:62%;height:16px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(8px);margin-top:4px}
+
+.title{text-align:center}
+.q{width:100%;border-radius:18px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.sides{display:flex;gap:10px;width:100%;margin-top:10px}
+.side{flex:1;border-radius:14px;padding:9px 12px}
+.side b{display:block;font:600 10.5px Inter;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+.btn{width:100%;border-radius:999px;padding:18px;text-align:center}
+.ghost{width:100%;border-radius:999px;padding:15px;text-align:center;margin-top:12px}
+.hint{font-size:13px;margin-top:12px;opacity:.75}
+.hist{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:8px}
+.hist img{width:22px;height:22px}
+
+/* tablet */
+.tablet{width:1180px;height:820px;border-radius:44px;padding:18px;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 2px #333}
+.tscreen{width:100%;height:100%;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:270px 1fr 290px;background-size:cover;background-position:center}
+</style>
+</head>
+<body>
+<script>
+const A='../assets/generated/';
+const P=new URLSearchParams(location.search).get('p')||'themes1';
+
+const coin=(img,size,lab='',extra='')=>`<div class="coin" style="width:${size}px;height:${size}px;${extra}"><img src="${A}${img}.png">${lab?`<div class="lab">${lab}</div>`:''}</div>`;
+function wheelSVG(labels,c1,c2,ink,font,fs){
+  const n=labels.length;let p='',t='';
+  labels.forEach((l,i)=>{const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2,am=(a0+a1)/2;
+    p+=`<path d="M50 50L${50+50*Math.cos(a0)} ${50+50*Math.sin(a0)}A50 50 0 0 1 ${50+50*Math.cos(a1)} ${50+50*Math.sin(a1)}z" fill="${i%2?c2:c1}" stroke="${ink}" stroke-opacity=".45" stroke-width=".7"/>`;
+    const x=50+31*Math.cos(am),y=50+31*Math.sin(am);
+    t+=`<text x="${x}" y="${y}" transform="rotate(${am*180/Math.PI} ${x} ${y})" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-weight="700" fill="${ink}" font-family="${font}">${l}</text>`;});
+  return `<svg viewBox="0 0 100 100">${p}${t}<circle cx="50" cy="50" r="9" fill="${c1}" stroke="${ink}" stroke-width="1.2"/><circle cx="50" cy="50" r="2.5" fill="${ink}"/></svg>`;
+}
+const spinCoin=(img,size,labels,c1,c2,ink,font,fs,ptr)=>`<div style="display:flex;flex-direction:column;align-items:center"><div style="width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:24px solid ${ptr};margin-bottom:-14px;position:relative;z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))"></div><div class="coin" style="width:${size}px;height:${size}px"><img src="${A}${img}.png"><div class="wheel">${wheelSVG(labels,c1,c2,ink,font,fs)}</div></div></div>`;
+
+/* ---------- theme definitions ---------- */
+const T={
+ gilded:{name:'Gilded',bg:`url(${A}bg-gilded-felt.png)`,fg:'#f3e7c4',fg2:'#cdbf98',
+   title:`<div style="font:700 22px Cinzel;letter-spacing:.22em;color:#e8c977">DECISION COIN</div><div style="font:italic 500 18px 'Cormorant Garamond';color:#cdbf98;margin-top:4px">Let fortune choose</div>`,
+   q:'background:rgba(0,0,0,.28);border:1px solid rgba(232,201,119,.35);font:italic 500 22px "Cormorant Garamond"',
+   side:'border:1px solid rgba(232,201,119,.28);font:500 16px Inter',
+   coin:coin('coin-gilded-yes',250),
+   btn:'background:linear-gradient(#f0d386,#c8982f);color:#3b2805;font:700 17px Cinzel;letter-spacing:.2em;box-shadow:0 6px 0 #7d5a17',btnText:'FLIP',
+   hint:'Tap the coin or swipe up',h:['H','T'],sides:['Heads','Tails']},
+ oracle:{name:'Oracle',bg:`url(${A}bg-oracle-sky.png)`,fg:'#fff',fg2:'#b6b0e3',
+   title:`<div style="font:italic 600 32px Fraunces">Oracle</div><div style="font:400 15px 'DM Sans';color:#b6b0e3;margin-top:4px">Ask a question. Trust the coin.</div>`,
+   q:'background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font:400 17px "DM Sans"',
+   side:'background:rgba(255,255,255,.06);font:500 16px "DM Sans"',
+   coin:coin('coin-oracle-sun',260,'','filter:drop-shadow(0 0 40px rgba(170,150,255,.45))'),
+   btn:'background:linear-gradient(90deg,#b8a6ff,#ffb8e0);color:#1a1640;font:700 18px "DM Sans";box-shadow:0 10px 30px -6px rgba(200,160,255,.6)',btnText:'Reveal',
+   hint:'Hold the coin to charge it, release to flip',sides:['☀︎ Sun','☾ Moon']},
+ pop:{name:'Pop',bg:'#ffd23f',fg:'#1d1a2f',fg2:'#4a4560',
+   title:`<div style="font:700 32px Fredoka">Flip it!</div><div style="font:500 16px Fredoka;opacity:.75">Can't decide? Let the coin.</div>`,
+   q:'background:#fff;border:3px solid #1d1a2f;box-shadow:4px 4px 0 #1d1a2f;font:600 19px Fredoka',
+   side:'border:3px solid #1d1a2f;font:600 17px Fredoka',sideBg:['#ff5d8f','#5ce1e6'],
+   coin:coin('coin-pop-blank',260,'<div style="font:700 58px Fredoka;color:#1d1a2f">Yes</div>'),
+   btn:'background:#1d1a2f;color:#ffd23f;font:700 22px Fredoka;box-shadow:0 6px 0 #ff5d8f',btnText:'Flip the coin',
+   hint:'or tap / swipe up on the coin',sides:['Heads','Tails']},
+ copper:{name:'Copper Penny',bg:'radial-gradient(110% 70% at 50% 42%,#46525f,#2a323c 55%,#161b21)',fg:'#f6e2d3',fg2:'#c2a796',
+   title:`<div style="font:700 30px 'Playfair Display'">Penny for it</div><div style="font:italic 500 17px 'Playfair Display';color:#c2a796;margin-top:2px">Heads or tails, your call</div>`,
+   q:'background:rgba(0,0,0,.22);border:1px solid rgba(240,167,122,.3);font:400 17px Inter',
+   side:'border:1px solid rgba(240,167,122,.28);font:500 16px Inter',
+   coin:coin('coin-copper-blank',250,`<div style="font:700 60px 'Playfair Display';color:#5a2a12;letter-spacing:.04em;text-shadow:0 1px 0 rgba(255,214,186,.75),0 -1px 0 rgba(60,20,5,.7)">YES</div><div style="font:600 11px Inter;letter-spacing:.32em;color:#5a2a12;opacity:.75;margin-top:6px">ONE CENT</div>`),
+   btn:'background:linear-gradient(#f4b38c,#c46d40);color:#3a1708;font:700 18px "Playfair Display";box-shadow:0 6px 0 #7a3a1a',btnText:'Flip the penny',
+   hint:'Tap the coin or swipe up',sides:['Heads','Tails']},
+ porcelain:{name:'Porcelain',bg:'radial-gradient(100% 70% at 50% 40%,#f2f6fb,#dfe8f1 60%,#c9d6e6)',fg:'#13306b',fg2:'#4d6491',
+   title:`<div style="font:400 32px 'DM Serif Display'">Decide</div><div style="font:400 15px 'DM Sans';color:#4d6491;margin-top:2px">One flip, no second-guessing</div>`,
+   q:'background:#fff;border:1px solid rgba(30,79,168,.25);font:400 17px "DM Sans";box-shadow:0 6px 18px -10px rgba(19,48,107,.35)',
+   side:'background:rgba(255,255,255,.6);border:1px solid rgba(30,79,168,.2);font:500 16px "DM Sans"',
+   coin:coin('coin-porcelain-blank',250,`<div style="font:400 62px 'DM Serif Display';color:#1e4fa8">Yes</div>`,'filter:drop-shadow(0 10px 14px rgba(19,48,107,.15))'),
+   btn:'background:#1e4fa8;color:#fff;font:500 18px "DM Sans";box-shadow:0 10px 24px -8px rgba(30,79,168,.6)',btnText:'Flip',
+   hint:'Tap the coin or swipe up',sides:['Heads','Tails']},
+ jade:{name:'Jade',bg:'radial-gradient(110% 70% at 50% 42%,#24493d,#142b23 55%,#0a1612)',fg:'#dff5e9',fg2:'#93bba7',
+   title:`<div style="font:700 32px 'Cormorant Garamond';letter-spacing:.04em">Jade Coin</div><div style="font:italic 500 18px 'Cormorant Garamond';color:#93bba7">Calm mind, clear choice</div>`,
+   q:'background:rgba(0,0,0,.22);border:1px solid rgba(143,224,184,.25);font:400 17px Inter',
+   side:'border:1px solid rgba(143,224,184,.22);font:500 16px Inter',
+   coin:coin('coin-jade-blank',250,`<div style="font:700 62px 'Cormorant Garamond';color:#0b3424;letter-spacing:.06em;text-shadow:0 1px 0 rgba(220,255,236,.65),0 -1px 1px rgba(0,0,0,.45)">YES</div>`),
+   btn:'background:linear-gradient(#a8e6c6,#4fa883);color:#08291c;font:600 18px Inter;box-shadow:0 6px 0 #1f6448',btnText:'Flip',
+   hint:'Tap the coin or swipe up',sides:['Heads','Tails']}
+};
+
+function mainScreen(k){const t={...T[k]};
+ for(const f of ['q','side','btn'])t[f]=t[f].replace(/"/g,"'");
+ return `<div class="screen" style="background:${t.bg};background-size:cover;color:${t.fg}"><div class="island"></div>
+  <div class="title">${t.title}</div>
+  <div class="q" style="${t.q}"><span>Should I take the new job?</span><span style="opacity:.5">✎</span></div>
+  <div class="sides"><div class="side" style="${t.side};${t.sideBg?'background:'+t.sideBg[0]:''}"><b>${t.sides[0]}</b>Yes</div><div class="side" style="${t.side};${t.sideBg?'background:'+t.sideBg[1]:''}"><b>${t.sides[1]}</b>No</div></div>
+  <div style="margin-top:42px">${t.coin}</div><div class="cshadow"></div>
+  <div class="spacer"></div><div class="btn" style="${t.btn}">${t.btnText}</div><div class="hint" style="color:${t.fg2}">${t.hint}</div></div>`;}
+const phone=(inner,lab,sub)=>`<div class="col"><div class="label">${lab}<small>${sub}</small></div><div class="phone">${inner}</div></div>`;
+
+let html='';
+if(P==='themes1'){html=['gilded','oracle','pop'].map(k=>phone(mainScreen(k),T[k].name,'Main screen')).join('');}
+if(P==='themes2'){html=['copper','porcelain','jade'].map(k=>phone(mainScreen(k),T[k].name,'Main screen')).join('');}
+
+if(P==='flows'){
+ /* library: each coin type shows its default material */
+ const tile=(c,n,s,on)=>`<div style="border-radius:20px;padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;${on?'background:rgba(232,201,119,.16);border:1px solid rgba(232,201,119,.55)':'background:rgba(0,0,0,.25);border:1px solid rgba(232,201,119,.16)'}">${c}<div style="font:600 15px Inter;color:#f3e7c4">${n}</div><div style="font:400 12.5px Inter;color:#cdbf98;margin-top:-4px">${s}</div></div>`;
+ const small=(img,lab='')=>coin(img,84,lab);
+ const lib=`<div class="screen" style="background:url(${A}bg-gilded-felt.png);background-size:cover;color:#f3e7c4;align-items:stretch"><div class="island"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><div style="font:700 20px Cinzel;letter-spacing:.2em;color:#e8c977">YOUR COINS</div><div style="width:38px;height:38px;border-radius:12px;border:1px solid rgba(232,201,119,.4);display:flex;align-items:center;justify-content:center;color:#e8c977">⚙</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">
+   ${tile(small('coin-gilded-yes'),'Yes / No','2 sides',1)}
+   ${tile(small('coin-oracle-moon'),'Symbols','Sun · Moon')}
+   ${tile(`<div class="coin" style="width:84px;height:84px"><img src="${A}coin-gilded-blank.png"><div class="wheel">${wheelSVG(['','','','',''],'#f1d27a','#b98a2c','#5a3d0b','Cinzel',1)}</div></div>`,'Dinner spinner','5 options')}
+   ${tile(small('coin-jade-blank','<div style="font-size:26px;color:#0b3424;text-shadow:0 1px 0 rgba(220,255,236,.6)">♥</div>'),'Gut Check','2 sides')}
+   ${tile(small('coin-porcelain-blank','<div style="font:400 22px \'DM Serif Display\';color:#1e4fa8">Yes</div>'),'Fortune','2 sides')}
+   ${tile(small('coin-copper-blank','<div style="font:700 20px \'Playfair Display\';color:#5a2a12;letter-spacing:.1em">A·B</div>'),'Team Split','6 people')}
+  </div>
+  <div style="margin-top:16px;padding:14px;border:1px dashed rgba(232,201,119,.45);border-radius:16px;text-align:center;font:600 15px Inter;color:#e8c977">+ New coin</div>
+  <div style="font:600 11px Inter;letter-spacing:.16em;color:#cdbf98;margin:20px 0 10px">THEME</div>
+  <div style="display:flex;gap:10px">${['coin-gilded-blank','coin-oracle-sun','coin-pop-blank','coin-copper-blank','coin-porcelain-blank','coin-jade-blank'].map((c,i)=>`<div style="width:46px;height:46px;border-radius:50%;${i==0?'outline:2px solid #e8c977;outline-offset:3px':''}"><img src="${A}${c}.png" style="width:100%;height:100%"></div>`).join('')}</div>
+ </div>`;
+ const spin=`<div class="screen" style="background:url(${A}bg-gilded-felt.png);background-size:cover;color:#f3e7c4"><div class="island"></div>
+  <div style="font:700 20px Cinzel;letter-spacing:.2em;color:#e8c977">DINNER SPINNER</div>
+  <div class="q" style="background:rgba(0,0,0,.28);border:1px solid rgba(232,201,119,.35);font:italic 500 22px 'Cormorant Garamond';margin-top:18px">Where should we eat?</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center">${['Tacos','Sushi','Pizza','Thai','Ramen'].map(o=>`<span style="font:500 14px Inter;padding:7px 12px;border-radius:99px;border:1px solid rgba(232,201,119,.4)">${o} <span style="opacity:.45">✕</span></span>`).join('')}<span style="font:500 14px Inter;padding:7px 12px;border-radius:99px;border:1px dashed rgba(232,201,119,.5);color:#e8c977">+ Add</span></div>
+  <div style="margin-top:28px">${spinCoin('coin-gilded-blank',290,['TACOS','SUSHI','PIZZA','THAI','RAMEN'],'#f1d27a','#c9993a','#4b330a','Cinzel',6.6,'#f0d386')}</div><div class="cshadow"></div>
+  <div style="display:flex;width:100%;border:1px solid rgba(232,201,119,.35);border-radius:99px;padding:4px;margin-top:18px;font:500 13.5px Inter">${['Spin once','Best of 3','Knock out'].map((s,i)=>`<span style="flex:1;text-align:center;padding:8px 0;border-radius:99px;${i==0?'background:#e8c977;color:#2a1c04':''}">${s}</span>`).join('')}</div>
+  <div class="spacer"></div><div class="btn" style="background:linear-gradient(#f0d386,#c8982f);color:#3b2805;font:700 17px Cinzel;letter-spacing:.2em;box-shadow:0 6px 0 #7d5a17">SPIN</div>
+ </div>`;
+ const res=`<div class="screen" style="background:url(${A}bg-oracle-sky.png);background-size:cover;color:#fff"><div class="island"></div>
+  <div style="font:italic 600 32px Fraunces">Oracle</div>
+  <div style="font:400 15px 'DM Sans';color:#b6b0e3;margin-top:6px">Tacos or sushi tonight?</div>
+  <div style="margin-top:46px">${coin('coin-oracle-moon',280,'','filter:drop-shadow(0 0 60px rgba(170,150,255,.6))')}</div>
+  <div style="font:400 14px 'DM Sans';letter-spacing:.18em;text-transform:uppercase;color:#b6b0e3;margin-top:36px">The moon answers</div>
+  <div style="font:italic 600 52px Fraunces;margin-top:6px">Sushi.</div>
+  <div class="spacer"></div>
+  <div class="btn" style="background:linear-gradient(90deg,#b8a6ff,#ffb8e0);color:#1a1640;font:700 18px 'DM Sans';box-shadow:0 10px 30px -6px rgba(200,160,255,.6)">Ask again</div>
+  <div class="ghost" style="border:1px solid rgba(255,255,255,.22);font:500 16px 'DM Sans'">Best of three</div>
+ </div>`;
+ html=phone(lib,'Coin library','Each coin type has its own look; the theme row restyles them all')+phone(spin,'Spinner coin','Your options are written onto a real gold coin')+phone(res,'Result','Symbol coin after it lands');
+}
+
+if(P==='ipad'){
+ const item=(img,n,s,on,lab='')=>`<div style="display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;${on?'background:rgba(232,201,119,.14);border:1px solid rgba(232,201,119,.4)':'border:1px solid transparent'}">${coin(img,46,lab)}<div><div style="font:600 15px Inter;color:#f3e7c4">${n}</div><div style="font:400 13px Inter;color:#cdbf98">${s}</div></div></div>`;
+ html=`<div class="col"><div class="label">iPad and desktop<small>Library on the left, coin in the middle, history on the right. Press Space to flip.</small></div>
+ <div class="tablet"><div class="tscreen" style="background:url(${A}bg-gilded-felt.png);background-size:cover;color:#f3e7c4">
+  <div style="background:rgba(0,0,0,.3);border-right:1px solid rgba(232,201,119,.18);padding:30px 16px;display:flex;flex-direction:column;gap:4px">
+   <div style="font:700 15px Cinzel;letter-spacing:.2em;color:#e8c977;padding:0 12px 14px">YOUR COINS</div>
+   ${item('coin-gilded-yes','Yes / No','2 sides',1)}
+   ${item('coin-oracle-moon','Symbols','Sun · Moon')}
+   ${item('coin-gilded-blank','Dinner spinner','5 options',0,'<div style="font:700 9px Cinzel;color:#5a3d0b">5</div>')}
+   ${item('coin-jade-blank','Gut Check','2 sides',0,'<div style="font-size:15px;color:#0b3424">♥</div>')}
+   ${item('coin-porcelain-blank','Fortune','2 sides',0,'<div style="font:400 12px \'DM Serif Display\';color:#1e4fa8">Yes</div>')}
+   ${item('coin-copper-blank','Team Split','6 people',0,'<div style="font:700 10px \'Playfair Display\';color:#5a2a12">A·B</div>')}
+   <div style="margin-top:auto;padding:12px;border:1px dashed rgba(232,201,119,.4);border-radius:14px;text-align:center;font:600 14px Inter;color:#e8c977">+ New coin</div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;padding:44px 50px 40px">
+   <div style="font:700 26px Cinzel;letter-spacing:.22em;color:#e8c977">DECISION COIN</div>
+   <div style="width:100%;max-width:460px;margin-top:22px;padding:16px 20px;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid rgba(232,201,119,.35);font:italic 500 23px 'Cormorant Garamond'">Should I take the new job?</div>
+   <div style="margin-top:36px">${coin('coin-gilded-yes',330)}</div>
+   <div class="cshadow" style="width:220px"></div>
+   <div class="spacer"></div>
+   <div style="width:100%;max-width:460px;border-radius:99px;padding:20px;text-align:center;background:linear-gradient(#f0d386,#c8982f);color:#3b2805;font:700 18px Cinzel;letter-spacing:.2em;box-shadow:0 6px 0 #7d5a17">FLIP</div>
+   <div style="font:400 13px Inter;color:#cdbf98;margin-top:14px">or press Space · tap the coin · swipe up</div>
+  </div>
+  <div style="background:rgba(0,0,0,.3);border-left:1px solid rgba(232,201,119,.18);padding:30px 22px;display:flex;flex-direction:column;gap:14px">
+   <div style="font:700 15px Cinzel;letter-spacing:.2em;color:#e8c977">HISTORY</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div style="padding:14px;border-radius:14px;background:rgba(0,0,0,.25)"><div style="font:700 30px Cinzel;color:#f3d98a">7</div><div style="font:400 13px Inter;color:#cdbf98">Yes</div></div>
+    <div style="padding:14px;border-radius:14px;background:rgba(0,0,0,.25)"><div style="font:700 30px Cinzel;color:#f3d98a">5</div><div style="font:400 13px Inter;color:#cdbf98">No</div></div>
+   </div>
+   ${[['Take the new job?','YES','Just now'],['Gym tonight?','NO','2h ago'],['Text them back?','YES','Yesterday'],['Tacos or sushi?','SUSHI','Yesterday'],['Paint it blue?','YES','Mon']].map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(232,201,119,.15)"><div><div style="font:500 14px Inter;color:#f3e7c4">${r[0]}</div><div style="font:400 12px Inter;color:#cdbf98">${r[2]}</div></div><div style="font:700 13px Cinzel;letter-spacing:.1em;color:#e8c977">${r[1]}</div></div>`).join('')}
+  </div>
+ </div></div></div>`;
+}
+document.body.insertAdjacentHTML('beforeend',html);
+</script>
+</body>
+</html>

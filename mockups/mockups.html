@@ -1,0 +1,161 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Decision Coin mockups</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Fredoka:wght@500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#e9e6e1;padding:60px;display:flex;gap:70px;justify-content:center;align-items:flex-start}
+body.single{gap:60px}
+.col{display:flex;flex-direction:column;align-items:center;gap:22px}
+.label{font:600 15px/1.2 Inter;letter-spacing:.14em;text-transform:uppercase;color:#3b3a36}
+.label small{display:block;font:400 14px/1.4 Inter;letter-spacing:0;text-transform:none;color:#6d6a63;margin-top:6px;text-align:center}
+.phone{width:390px;height:844px;border-radius:56px;padding:12px;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 2px #333}
+.screen{position:relative;width:100%;height:100%;border-radius:45px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:64px 26px 34px}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:5}
+.status{position:absolute;top:18px;left:34px;right:30px;display:flex;justify-content:space-between;font:600 15px Inter;z-index:4}
+.screen>*:not(.confetti):not(.stars):not(.island):not(.status):not(.glow){position:relative;z-index:1}
+.coin{position:relative;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.q{width:100%;border-radius:18px;padding:16px 18px;font-size:17px;display:flex;align-items:center;justify-content:space-between}
+.sides{display:flex;gap:10px;width:100%}
+.side{flex:1;border-radius:14px;padding:10px 12px}
+.side b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.65;margin-bottom:3px}
+.btn{width:100%;border-radius:999px;padding:19px;text-align:center;font-size:19px;font-weight:600}
+.hist{display:flex;gap:7px;align-items:center;font-size:13px}
+.dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.spacer{flex:1}
+
+/* ---------- A: Gilded Table ---------- */
+.A .screen{background:radial-gradient(120% 70% at 50% 42%,#1b5a45 0%,#0f3a2d 55%,#082419 100%);color:#f3e7c4}
+.A .status{color:#f3e7c4}
+.A h1{font:700 22px Cinzel;letter-spacing:.22em;color:#e8c977}
+.A .sub{font:italic 500 18px "Cormorant Garamond";color:#cdbf98;margin-top:4px}
+.A .q{background:rgba(0,0,0,.25);border:1px solid rgba(232,201,119,.35);font-family:"Cormorant Garamond";font-size:22px;font-style:italic;margin-top:26px}
+.A .sides{margin-top:12px}
+.A .side{border:1px solid rgba(232,201,119,.25);font:500 16px Inter;color:#f3e7c4}
+.A .coinA{width:230px;height:230px;margin-top:40px;
+  background:repeating-conic-gradient(from 0deg,#b8892d 0 2deg,#e9c76b 2deg 4deg);
+  box-shadow:0 26px 30px -12px rgba(0,0,0,.6),0 0 0 3px #6e4f15}
+.A .coinA .face{position:absolute;inset:12px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff3c4 0%,#f1cf6e 22%,#c99a33 60%,#8f6519 100%);
+  box-shadow:inset 0 0 0 3px #a9781f,inset 0 0 0 9px #e6c063,inset 0 0 0 11px #9c7020;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.A .face .word{font:700 40px Cinzel;letter-spacing:.08em;color:#6b4a10;text-shadow:0 1px 0 #ffe9a3,0 -1px 0 #7a5413}
+.A .face .ring{position:absolute;inset:20px;border-radius:50%;border:1px dashed rgba(107,74,16,.55)}
+.A .face .tiny{font:500 11px Cinzel;letter-spacing:.3em;color:#6b4a10;margin-top:4px}
+.A .shadow{width:170px;height:16px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(6px);margin-top:14px}
+.A .btn{background:linear-gradient(#f0d386,#c8982f);color:#3b2805;font-family:Cinzel;letter-spacing:.18em;font-size:17px;box-shadow:0 6px 0 #7d5a17}
+.A .hist{color:#cdbf98;margin-top:18px}
+.A .dot{background:#d9b456;color:#4b330a}
+.A .dot.t{background:transparent;border:1.5px solid #d9b456;color:#d9b456}
+.A .result{font:700 34px Cinzel;color:#f3d98a;letter-spacing:.06em;margin-top:30px;text-align:center}
+.A .result em{display:block;font:italic 500 20px "Cormorant Garamond";letter-spacing:0;color:#cdbf98;margin-bottom:6px}
+.A .ghost{width:100%;border-radius:999px;padding:16px;text-align:center;border:1px solid rgba(232,201,119,.5);color:#e8c977;font:600 15px Cinzel;letter-spacing:.16em;margin-top:12px}
+.A .glow{position:absolute;top:260px;left:50%;transform:translateX(-50%);width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.28),transparent 65%)}
+
+/* ---------- B: Pop Toss ---------- */
+.B .screen{background:#ffd23f;color:#1d1a2f}
+.B .status{color:#1d1a2f}
+.B .confetti{position:absolute;inset:0;pointer-events:none}
+.B .confetti i{position:absolute;width:12px;height:12px;border-radius:3px}
+.B h1{font:700 30px Fredoka;letter-spacing:-.01em}
+.B .sub{font:500 16px Fredoka;opacity:.75}
+.B .q{background:#fff;border:3px solid #1d1a2f;box-shadow:4px 4px 0 #1d1a2f;font:600 19px Fredoka;margin-top:22px}
+.B .sides{margin-top:14px}
+.B .side{border:3px solid #1d1a2f;font:600 17px Fredoka}
+.B .side.h{background:#ff5d8f}
+.B .side.t{background:#5ce1e6}
+.B .coinB{width:240px;height:240px;margin-top:36px;background:#ff8c42;border:5px solid #1d1a2f;box-shadow:0 12px 0 #c4561a,0 12px 0 5px #1d1a2f}
+.B .coinB::before{content:"";position:absolute;inset:16px;border-radius:50%;border:4px dashed rgba(29,26,47,.35)}
+.B .coinB::after{content:"";position:absolute;top:30px;left:44px;width:56px;height:26px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-28deg)}
+.B .coinB .word{font:700 46px Fredoka;color:#1d1a2f}
+.B .btn{background:#1d1a2f;color:#ffd23f;font:700 22px Fredoka;box-shadow:0 6px 0 #ff5d8f}
+.B .hint{font:500 14px Fredoka;opacity:.7;margin-top:10px}
+.B .hist{font-family:Fredoka;margin-top:12px}
+.B .dot{border:2.5px solid #1d1a2f;font-family:Fredoka}
+.B .dot.h{background:#ff5d8f}.B .dot.t{background:#5ce1e6}
+.B .result{font:700 44px Fredoka;margin-top:26px;text-align:center;line-height:1.05}
+.B .result em{display:block;font:600 18px Fredoka;font-style:normal;opacity:.7;margin-bottom:6px}
+.B .ghost{width:100%;border-radius:999px;padding:15px;text-align:center;background:#fff;border:3px solid #1d1a2f;font:700 18px Fredoka;margin-top:12px}
+.B .coinB.res{background:#5ce1e6;box-shadow:0 12px 0 #2a9fa4,0 12px 0 5px #1d1a2f;transform:rotate(-8deg)}
+.B .coinB.res .word{font-size:40px}
+
+/* ---------- C: Night Oracle ---------- */
+.C .screen{background:radial-gradient(90% 60% at 50% 40%,#2a2466 0%,#151238 50%,#07061a 100%);color:#e9e6ff}
+.C .status{color:#e9e6ff}
+.C .stars{position:absolute;inset:0}
+.C .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff}
+.C h1{font:italic 600 30px Fraunces;color:#fff}
+.C .sub{font:400 15px "DM Sans";color:#a9a3d9;margin-top:4px}
+.C .q{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font:400 17px "DM Sans";margin-top:24px;backdrop-filter:blur(8px)}
+.C .sides{margin-top:12px}
+.C .side{background:rgba(255,255,255,.05);font:500 16px "DM Sans"}
+.C .coinC{width:236px;height:236px;margin-top:38px;
+  background:conic-gradient(from 210deg,#f5f5ff,#9aa0c8,#e6e8ff,#7d82ad,#f5f5ff,#a7acd4,#f5f5ff);
+  box-shadow:0 0 60px 6px rgba(160,150,255,.35),0 0 0 2px rgba(255,255,255,.5)}
+.C .coinC .face{position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#d5d8f0 40%,#9da2c9 100%);box-shadow:inset 0 0 0 2px rgba(80,80,140,.35);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.C .face svg{width:86px;height:86px}
+.C .face .word{font:italic 600 22px Fraunces;color:#2b2760;margin-top:2px}
+.C .btn{background:linear-gradient(90deg,#b8a6ff,#ffb8e0);color:#1a1640;font:700 18px "DM Sans";letter-spacing:.02em;box-shadow:0 10px 30px -6px rgba(200,160,255,.6)}
+.C .hint{font:400 13px "DM Sans";color:#8d88c0;margin-top:12px}
+.C .hist{color:#a9a3d9;margin-top:10px;font-family:"DM Sans"}
+.C .dot{background:rgba(255,255,255,.1);color:#e9e6ff}
+.C .result{font:italic 600 40px Fraunces;margin-top:28px;text-align:center;color:#fff}
+.C .result em{display:block;font:400 15px "DM Sans";font-style:normal;color:#a9a3d9;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.C .ghost{width:100%;border-radius:999px;padding:16px;text-align:center;border:1px solid rgba(255,255,255,.22);font:500 16px "DM Sans";margin-top:12px}
+</style>
+</head>
+<body>
+<script>
+const params=new URLSearchParams(location.search);
+const only=params.get('d');
+const conf=(n)=>{let s='';const cols=['#ff5d8f','#5ce1e6','#1d1a2f','#ff8c42','#fff'];for(let i=0;i<n;i++){s+=`<i style="left:${(i*53)%370}px;top:${(i*97)%800}px;background:${cols[i%5]};transform:rotate(${i*37}deg)"></i>`}return s};
+const stars=(n)=>{let s='';for(let i=0;i<n;i++){s+=`<i style="left:${(i*71)%366}px;top:${(i*131)%820}px;opacity:${.25+(i%5)*.15};${i%7==0?'width:3px;height:3px':''}"></i>`}return s};
+const chrome=`<div class="island"></div><div class="status"><span>9:41</span><span style="letter-spacing:2px">▂▄▆ ▮▮▮</span></div>`;
+const moon=`<svg viewBox="0 0 100 100"><path d="M64 14a38 38 0 1 0 22 62A32 32 0 0 1 64 14z" fill="#2b2760"/><circle cx="72" cy="30" r="2.4" fill="#2b2760"/><circle cx="84" cy="44" r="1.6" fill="#2b2760"/></svg>`;
+const sun=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="18" fill="#2b2760"/>${[...Array(12)].map((_,i)=>`<rect x="48" y="8" width="4" height="16" rx="2" fill="#2b2760" transform="rotate(${i*30} 50 50)"/>`).join('')}</svg>`;
+
+const D={
+A:{name:'Gilded Table',blurb:'Classic heavy gold coin on casino felt. Engraved, weighty, satisfying.',
+main:`${chrome}<div class="glow"></div><h1>DECISION COIN</h1><div class="sub">Let fortune choose</div>
+<div class="q"><span>Tacos or sushi tonight?</span><span style="opacity:.5">✎</span></div>
+<div class="sides"><div class="side"><b>Heads</b>Tacos</div><div class="side"><b>Tails</b>Sushi</div></div>
+<div class="coin coinA"><div class="face"><div class="ring"></div><div class="word">HEADS</div><div class="tiny">· MMXXVI ·</div></div></div><div class="shadow"></div>
+<div class="spacer"></div><div class="btn">FLIP</div>
+<div class="hist">Last flips <span class="dot">H</span><span class="dot t">T</span><span class="dot">H</span><span class="dot">H</span><span class="dot t">T</span></div>`,
+res:`${chrome}<div class="glow" style="top:200px"></div><h1>DECISION COIN</h1>
+<div class="coin coinA" style="margin-top:50px"><div class="face"><div class="ring"></div><div class="word">TAILS</div><div class="tiny">· MMXXVI ·</div></div></div><div class="shadow"></div>
+<div class="result"><em>The coin has spoken</em>SUSHI</div>
+<div class="spacer"></div><div class="btn">FLIP AGAIN</div><div class="ghost">BEST OF THREE</div>`},
+B:{name:'Pop Toss',blurb:'Bright, chunky, sticker-style. Confetti and bounce on every flip.',
+main:`<div class="confetti">${conf(18)}</div>${chrome}<h1>Flip it!</h1><div class="sub">Can't decide? Let the coin.</div>
+<div class="q"><span>Tacos or sushi tonight?</span><span>✏️</span></div>
+<div class="sides"><div class="side h"><b>Heads</b>Tacos</div><div class="side t"><b>Tails</b>Sushi</div></div>
+<div class="coin coinB"><div class="word">Tacos</div></div>
+<div class="spacer"></div><div class="btn">Flip the coin</div><div class="hint">or tap / swipe up on the coin</div>
+<div class="hist"><span class="dot h"></span><span class="dot t"></span><span class="dot h"></span><span class="dot h"></span><span class="dot t"></span>&nbsp; Tacos 3 · Sushi 2</div>`,
+res:`<div class="confetti">${conf(46)}</div>${chrome}<h1>Flip it!</h1>
+<div class="coin coinB res" style="margin-top:56px"><div class="word">Sushi</div></div>
+<div class="result"><em>Tails! It's…</em>Sushi time 🍣</div>
+<div class="spacer"></div><div class="btn">Flip again</div><div class="ghost">Best of 3</div>`},
+C:{name:'Night Oracle',blurb:'Calm, mystical, glowing silver coin with sun and moon faces.',
+main:`<div class="stars">${stars(60)}</div>${chrome}<h1>Oracle</h1><div class="sub">Ask a question. Trust the coin.</div>
+<div class="q"><span>Tacos or sushi tonight?</span><span style="opacity:.5">✎</span></div>
+<div class="sides"><div class="side"><b>☀︎ Sun</b>Tacos</div><div class="side"><b>☾ Moon</b>Sushi</div></div>
+<div class="coin coinC"><div class="face">${sun}</div></div>
+<div class="spacer"></div><div class="btn">Reveal</div><div class="hint">Hold the coin to charge it, release to flip</div>
+<div class="hist">Recent &nbsp;<span class="dot">☀︎</span><span class="dot">☾</span><span class="dot">☀︎</span><span class="dot">☀︎</span><span class="dot">☾</span></div>`,
+res:`<div class="stars">${stars(60)}</div>${chrome}<h1>Oracle</h1>
+<div class="coin coinC" style="margin-top:54px;box-shadow:0 0 90px 16px rgba(160,150,255,.5),0 0 0 2px rgba(255,255,255,.5)"><div class="face">${moon}</div></div>
+<div class="result"><em>The moon answers</em>Sushi.</div>
+<div class="spacer"></div><div class="btn">Ask again</div><div class="ghost">Best of three</div>`}
+};
+const phone=(k,html)=>`<div class="phone ${k}"><div class="screen">${html}</div></div>`;
+let out='';
+if(only){document.body.classList.add('single');const d=D[only];
+  out=`<div class="col"><div class="label">${d.name} · Main<small>${d.blurb}</small></div>${phone(only,d.main)}</div><div class="col"><div class="label">${d.name} · Result<small>After the flip lands</small></div>${phone(only,d.res)}</div>`;
+}else{for(const k of 'ABC'){const d=D[k];out+=`<div class="col"><div class="label">${k} — ${d.name}<small>${d.blurb}</small></div>${phone(k,d.main)}</div>`}}
+document.body.insertAdjacentHTML('beforeend',out);
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Decision Coin",
+  "short_name": "Coin",
+  "description": "Flip a coin, spin for more options, and keep a history of your decisions.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f3a2d",
+  "theme_color": "#0f3a2d",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

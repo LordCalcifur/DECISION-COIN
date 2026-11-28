@@ -1,0 +1,254 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Decision Coin mockups v2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Fredoka:wght@500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,500&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#e9e6e1;color:#2a2925;padding:56px}
+h2.page{font:600 15px Inter;letter-spacing:.14em;text-transform:uppercase;color:#3b3a36}
+p.lede{font:400 15px/1.5 Inter;color:#6d6a63;margin:6px 0 30px;max-width:900px}
+
+/* ---- themes: tokens ---- */
+.th-gilded{--bg:radial-gradient(120% 80% at 50% 40%,#1b5a45,#0f3a2d 60%,#082419);--fg:#f3e7c4;--fg2:#cdbf98;--acc:#e8c977;--ink:#6b4a10;--w1:#e9c56a;--w2:#c39433;--disp:Cinzel;--body:"Cormorant Garamond";--line:rgba(232,201,119,.3)}
+.th-pop{--bg:#ffd23f;--fg:#1d1a2f;--fg2:#4a4560;--acc:#1d1a2f;--ink:#1d1a2f;--w1:#ff5d8f;--w2:#5ce1e6;--w3:#ff8c42;--w4:#fff;--disp:Fredoka;--body:Fredoka;--line:#1d1a2f}
+.th-oracle{--bg:radial-gradient(90% 70% at 50% 40%,#2a2466,#151238 55%,#07061a);--fg:#fff;--fg2:#a9a3d9;--acc:#c9b8ff;--ink:#2b2760;--w1:#eef0ff;--w2:#c3c6e6;--disp:Fraunces;--body:"DM Sans";--line:rgba(255,255,255,.16)}
+.th-copper{--bg:radial-gradient(100% 80% at 50% 40%,#3b4652,#262e37 60%,#171c22);--fg:#f6e2d3;--fg2:#c2a796;--acc:#f0a77a;--ink:#4d230d;--w1:#f2b08a;--w2:#c46d40;--disp:"Playfair Display";--body:Inter;--line:rgba(240,167,122,.3)}
+.th-porcelain{--bg:#dfe8f1;--fg:#13306b;--fg2:#4d6491;--acc:#1e4fa8;--ink:#1e4fa8;--w1:#ffffff;--w2:#cfdcf2;--disp:"DM Serif Display";--body:"DM Sans";--line:rgba(30,79,168,.25)}
+.th-jade{--bg:radial-gradient(100% 80% at 50% 40%,#1d3a31,#12261f 60%,#0a1612);--fg:#dff5e9;--fg2:#93bba7;--acc:#8fe0b8;--ink:#0b3424;--w1:#a8e6c6;--w2:#5fb78f;--disp:"Cormorant Garamond";--body:Inter;--line:rgba(143,224,184,.25)}
+.themed{background:var(--bg);color:var(--fg)}
+
+/* ---- coin ---- */
+.coin{width:var(--s);height:var(--s);border-radius:50%;position:relative;flex:none}
+.coin .face{position:absolute;inset:calc(var(--s)*.06);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;color:var(--ink);text-align:center}
+.coin .word{font-family:var(--disp);font-weight:700;font-size:calc(var(--s)*.19);line-height:1;letter-spacing:.04em}
+.coin .small{font-family:var(--disp);font-size:calc(var(--s)*.055);letter-spacing:.25em;margin-top:calc(var(--s)*.03);opacity:.8}
+.coin svg.ic{width:calc(var(--s)*.42);height:calc(var(--s)*.42)}
+.coin svg.wheel{position:absolute;inset:0;width:100%;height:100%}
+.coin .hub{position:absolute;width:22%;height:22%;border-radius:50%;left:39%;top:39%;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:calc(var(--s)*.06)}
+.pointer{width:0;height:0;border-left:calc(var(--s)*.06) solid transparent;border-right:calc(var(--s)*.06) solid transparent;border-top:calc(var(--s)*.09) solid var(--acc);margin:0 auto calc(var(--s)*-.04);position:relative;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+
+.th-gilded .coin{background:repeating-conic-gradient(#b8892d 0 2deg,#ecca6f 2deg 4deg);box-shadow:0 calc(var(--s)*.1) calc(var(--s)*.12) calc(var(--s)*-.05) rgba(0,0,0,.6),0 0 0 2px #6e4f15}
+.th-gilded .coin .face{background:radial-gradient(circle at 34% 28%,#fff3c4,#f1cf6e 22%,#c99a33 60%,#8f6519);box-shadow:inset 0 0 0 calc(var(--s)*.012) #a9781f,inset 0 0 0 calc(var(--s)*.035) #e6c063,inset 0 0 0 calc(var(--s)*.045) #9c7020}
+.th-gilded .coin .word{text-shadow:0 1px 0 #ffe9a3,0 -1px 0 #7a5413}
+
+.th-pop .coin{background:var(--cc,#ff8c42);border:calc(var(--s)*.022) solid #1d1a2f;box-shadow:0 calc(var(--s)*.05) 0 var(--cd,#c4561a),0 calc(var(--s)*.05) 0 calc(var(--s)*.022) #1d1a2f}
+.th-pop .coin .face{inset:calc(var(--s)*.05);border:calc(var(--s)*.016) dashed rgba(29,26,47,.3)}
+.th-pop .coin .wordwrap::after{content:""}
+.th-pop .coin::after{content:"";position:absolute;top:12%;left:18%;width:22%;height:10%;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-28deg);z-index:2}
+.th-pop .coin .word{letter-spacing:0}
+.th-pop .coin:has(svg.wheel)::after{display:none}
+
+.th-oracle .coin{background:conic-gradient(from 210deg,#f5f5ff,#9aa0c8,#e6e8ff,#7d82ad,#f5f5ff,#a7acd4,#f5f5ff);box-shadow:0 0 calc(var(--s)*.25) calc(var(--s)*.02) rgba(160,150,255,.38),0 0 0 2px rgba(255,255,255,.5)}
+.th-oracle .coin .face{background:radial-gradient(circle at 35% 30%,#fff,#d5d8f0 40%,#9da2c9);box-shadow:inset 0 0 0 2px rgba(80,80,140,.35)}
+.th-oracle .coin .word{font-style:italic;font-weight:600;letter-spacing:0}
+
+.th-copper .coin{background:repeating-conic-gradient(#8a4321 0 2.5deg,#d98457 2.5deg 5deg);box-shadow:0 calc(var(--s)*.1) calc(var(--s)*.12) calc(var(--s)*-.05) rgba(0,0,0,.6),0 0 0 2px #4a2210}
+.th-copper .coin .face{background:radial-gradient(circle at 34% 28%,#ffe0c8,#f0a77a 25%,#b8622f 65%,#6f3214);box-shadow:inset 0 0 0 calc(var(--s)*.02) #8a4321,inset 0 0 0 calc(var(--s)*.03) #e79a6c}
+.th-copper .coin .word{text-shadow:0 1px 0 #ffd1b0,0 -1px 0 #5a2a12}
+
+.th-porcelain .coin{background:#fff;box-shadow:0 calc(var(--s)*.06) calc(var(--s)*.12) calc(var(--s)*-.04) rgba(19,48,107,.35),inset 0 0 0 calc(var(--s)*.018) #1e4fa8,inset 0 0 0 calc(var(--s)*.03) #fff,inset 0 0 0 calc(var(--s)*.036) #1e4fa8}
+.th-porcelain .coin .face{inset:calc(var(--s)*.07);background:radial-gradient(circle at 32% 26%,#fff 0,#fff 30%,#eef3fb 75%,#d9e4f5);border:calc(var(--s)*.008) solid rgba(30,79,168,.5)}
+.th-porcelain .coin .face::before{content:"";position:absolute;inset:8%;border-radius:50%;border:calc(var(--s)*.012) dotted rgba(30,79,168,.55)}
+.th-porcelain .coin .word{letter-spacing:.02em;font-weight:400}
+
+.th-jade .coin{background:radial-gradient(circle at 40% 30%,#4fa883,#1f6448 70%,#123d2c);box-shadow:0 calc(var(--s)*.1) calc(var(--s)*.12) calc(var(--s)*-.05) rgba(0,0,0,.6),inset 0 0 calc(var(--s)*.04) rgba(0,0,0,.4)}
+.th-jade .coin .face{background:radial-gradient(circle at 34% 28%,#d9fbe9,#9fe0bf 25%,#3a9a72 70%,#1f6448);box-shadow:inset 0 calc(var(--s)*.01) calc(var(--s)*.02) rgba(0,0,0,.35)}
+.th-jade .coin .word{text-shadow:0 1px 0 rgba(220,255,236,.7),0 -1px 1px rgba(0,0,0,.4);font-weight:700}
+
+/* ---- grid cards ---- */
+.grid{display:grid;grid-template-columns:repeat(3,420px);gap:26px}
+.card{border-radius:26px;padding:30px 28px 26px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:480px;position:relative;overflow:hidden}
+.card .name{font-family:var(--disp);font-size:28px;font-weight:700}
+.th-oracle .card .name,.card.th-oracle .name{font-style:italic;font-weight:600}
+.card .desc{font-family:var(--body);font-size:15px;line-height:1.45;color:var(--fg2);text-align:center;max-width:330px}
+.card .tag{position:absolute;top:18px;left:20px;font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:99px;border:1px solid var(--line);color:var(--fg2)}
+.card .new{right:20px;left:auto;background:var(--acc);color:var(--bg);border:none}
+.th-gilded .card .new,.card.th-gilded .new{color:#2a1c04}
+.card.th-pop .new{color:#ffd23f}
+.card.th-oracle .new,.card.th-copper .new,.card.th-jade .new{color:#111}
+.card.th-porcelain .new{color:#fff}
+.pair{display:flex;align-items:center;gap:18px;margin-top:22px}
+.pair .back{opacity:.95}
+.swatches{display:flex;gap:8px}
+.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+.fontline{font-family:var(--disp);font-size:20px;color:var(--fg)}
+.fontline span{font-family:var(--body);font-size:14px;color:var(--fg2);margin-left:8px}
+
+/* ---- devices ---- */
+.row{display:flex;gap:60px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:20px}
+.label{font:600 15px Inter;letter-spacing:.14em;text-transform:uppercase;color:#3b3a36;text-align:center}
+.label small{display:block;font:400 14px Inter;letter-spacing:0;text-transform:none;color:#6d6a63;margin-top:6px}
+.phone{width:390px;height:844px;border-radius:56px;padding:12px;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 2px #333}
+.screen{position:relative;width:100%;height:100%;border-radius:45px;overflow:hidden;display:flex;flex-direction:column;padding:62px 22px 30px}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:5}
+.tablet{width:1180px;height:820px;border-radius:44px;padding:18px;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 2px #333}
+.tscreen{width:100%;height:100%;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:270px 1fr 290px}
+
+/* pop app chrome */
+.pophead{display:flex;justify-content:space-between;align-items:center}
+.pophead h1{font:700 30px Fredoka}
+.iconbtn{width:42px;height:42px;border-radius:14px;border:3px solid #1d1a2f;background:#fff;display:flex;align-items:center;justify-content:center;font:700 22px Fredoka;box-shadow:3px 3px 0 #1d1a2f}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.tile{background:#fff;border:3px solid #1d1a2f;border-radius:20px;padding:14px 12px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:4px 4px 0 #1d1a2f}
+.tile.sel{background:#1d1a2f;color:#ffd23f}
+.tile b{font:700 17px Fredoka}
+.tile span{font:500 13px Fredoka;opacity:.65;margin-top:-6px}
+.tile.add{background:transparent;border-style:dashed;box-shadow:none;justify-content:center;min-height:150px}
+.secttl{font:600 13px Fredoka;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:20px 0 10px}
+.themerow{display:flex;gap:10px}
+.themerow .sw{width:46px;height:46px;border-radius:50%;border:3px solid #1d1a2f;position:relative;overflow:hidden}
+.themerow .sw.on{outline:3px solid #1d1a2f;outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:600 15px Fredoka;padding:8px 13px;border-radius:99px;border:2.5px solid #1d1a2f;display:flex;align-items:center;gap:6px}
+.chip i{font-style:normal;opacity:.45;font-size:13px}
+.q{background:#fff;border:3px solid #1d1a2f;box-shadow:4px 4px 0 #1d1a2f;font:600 18px Fredoka;border-radius:18px;padding:14px 16px;margin-top:16px}
+.btn{border-radius:999px;padding:18px;text-align:center;font:700 21px Fredoka;background:#1d1a2f;color:#ffd23f;box-shadow:0 6px 0 #ff5d8f}
+.seg{display:flex;background:#fff;border:3px solid #1d1a2f;border-radius:99px;padding:4px;margin-top:14px}
+.seg span{flex:1;text-align:center;font:600 14px Fredoka;padding:7px 0;border-radius:99px}
+.seg span.on{background:#1d1a2f;color:#ffd23f}
+</style>
+</head>
+<body>
+<script>
+const P=new URLSearchParams(location.search).get('p')||'types';
+
+/* ---------- icon + face builders ---------- */
+const ICON={
+ sun:`<svg class="ic" viewBox="0 0 100 100"><circle cx="50" cy="50" r="19" fill="currentColor"/>${[...Array(12)].map((_,i)=>`<rect x="47.5" y="6" width="5" height="17" rx="2.5" fill="currentColor" transform="rotate(${i*30} 50 50)"/>`).join('')}</svg>`,
+ moon:`<svg class="ic" viewBox="0 0 100 100"><path d="M62 12a39 39 0 1 0 26 64A33 33 0 0 1 62 12z" fill="currentColor"/></svg>`,
+ heart:`<svg class="ic" viewBox="0 0 100 100"><path d="M50 86C20 64 10 48 10 34a20 20 0 0 1 40-6 20 20 0 0 1 40 6c0 14-10 30-40 52z" fill="currentColor"/></svg>`,
+ bolt:`<svg class="ic" viewBox="0 0 100 100"><path d="M58 6L18 58h26l-6 36 44-54H54z" fill="currentColor"/></svg>`,
+ check:`<svg class="ic" viewBox="0 0 100 100"><path d="M18 52l20 20 44-46" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ cross:`<svg class="ic" viewBox="0 0 100 100"><path d="M24 24l52 52M76 24L24 76" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></svg>`,
+ eye:`<svg class="ic" viewBox="0 0 100 100"><path d="M6 50C20 26 36 18 50 18s30 8 44 32C80 74 64 82 50 82S20 74 6 50z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="14" fill="currentColor"/></svg>`,
+ star:`<svg class="ic" viewBox="0 0 100 100"><path d="M50 6l12 30 32 2-25 20 9 32-28-18-28 18 9-32L6 38l32-2z" fill="currentColor"/></svg>`,
+ cookie:`<svg class="ic" viewBox="0 0 100 100"><path d="M10 60c10-30 30-44 52-40 16 3 26 16 28 32-20-10-46-6-80 8z" fill="currentColor"/><path d="M10 60c30-6 56-4 80-8" stroke="currentColor" stroke-width="5" fill="none" opacity=".5"/></svg>`,
+ users:`<svg class="ic" viewBox="0 0 100 100"><circle cx="34" cy="34" r="14" fill="currentColor"/><circle cx="68" cy="34" r="14" fill="currentColor" opacity=".55"/><path d="M8 84c0-16 12-26 26-26s26 10 26 26z" fill="currentColor"/><path d="M42 84c0-16 12-26 26-26s26 10 26 26z" fill="currentColor" opacity=".55"/></svg>`
+};
+const coin=(t,s,inner,extra='')=>`<div class="th-${t}" style="display:contents"><div class="coin" style="--s:${s}px;${extra}"><div class="face">${inner}</div></div></div>`;
+const word=(w,sm='')=>`<div class="word">${w}</div>${sm?`<div class="small">${sm}</div>`:''}`;
+function wheel(labels,fs=10){
+  const n=labels.length,r=50;let paths='',txt='';
+  labels.forEach((l,i)=>{
+    const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2;
+    const x0=50+r*Math.cos(a0),y0=50+r*Math.sin(a0),x1=50+r*Math.cos(a1),y1=50+r*Math.sin(a1);
+    const fill=`var(--w${(i%(n%2&&i==n-1?3:2))+1},var(--w${i%2+1}))`;
+    paths+=`<path d="M50 50L${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}z" fill="${fill}" stroke="var(--ink)" stroke-opacity=".35" stroke-width=".6"/>`;
+    const am=(a0+a1)/2,deg=am*180/Math.PI;
+    txt+=`<text x="${50+31*Math.cos(am)}" y="${50+31*Math.sin(am)}" transform="rotate(${deg} ${50+31*Math.cos(am)} ${50+31*Math.sin(am)})" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-weight="700" fill="var(--ink)" style="font-family:var(--disp)">${l}</text>`;
+  });
+  return `<svg class="wheel" viewBox="0 0 100 100">${paths}${txt}</svg><div class="hub" style="background:var(--w2);box-shadow:0 0 0 2px var(--ink) inset;color:var(--ink)">•</div>`;
+}
+const spinner=(t,s,labels,fs,extra)=>`<div class="th-${t}" style="display:contents"><div style="--s:${s}px"><div class="pointer" style="--s:${s}px"></div>${coin(t,s,wheel(labels,fs),extra)}</div></div>`;
+const half=`<div style="position:absolute;inset:0;background:linear-gradient(90deg,var(--w1) 50%,var(--w2) 50%)"></div><div style="position:relative;display:flex;width:100%;justify-content:space-around;font-family:var(--disp);font-weight:700;font-size:inherit"><span>A</span><span>B</span></div>`;
+
+let html='';
+
+/* ---------- PAGE: coin types ---------- */
+if(P==='types'){
+ const types=[
+  {t:'gilded',name:'Yes / No',tag:'Classic',desc:'The everyday coin. Lands on its edge about 1 in 100 flips and says “Ask again.”',
+   art:`<div class="pair">${coin('gilded',200,word('YES','· MMXXVI ·'))}${coin('gilded',120,word('NO'))}</div>`},
+  {t:'oracle',name:'Symbols',tag:'2 sides',desc:'No words, just signs. Pick a pair: sun and moon, heart and bolt, check and cross, or eye and star.',
+   art:`<div class="pair">${coin('oracle',200,ICON.sun)}${coin('oracle',120,ICON.moon)}</div>
+   <div style="display:flex;gap:10px;margin-top:4px">${coin('oracle',46,ICON.heart)}${coin('oracle',46,ICON.bolt)}<span style="width:8px"></span>${coin('oracle',46,ICON.check)}${coin('oracle',46,ICON.cross)}<span style="width:8px"></span>${coin('oracle',46,ICON.eye)}${coin('oracle',46,ICON.star)}</div>`},
+  {t:'pop',name:'Spinner',tag:'3–8 options',isNew:1,desc:'For more than two choices. Spin it like a top and it falls on one slice. Add, rename, or remove options anytime.',
+   art:`<div style="margin-top:6px">${spinner('pop',230,['Tacos','Sushi','Pizza','Thai','Ramen'],8.5,'--cc:#ff8c42')}</div>`},
+  {t:'jade',name:'Gut Check',tag:'Creative',isNew:1,desc:'Flip, and the coin hides the answer for a beat and asks: “What were you hoping for?” Your gut answers first.',
+   art:`<div class="pair">${coin('jade',200,ICON.heart.replace('class="ic"','class="ic" style="width:32%"')+'<div class="small" style="margin-top:8px">HOPING FOR…</div>')}</div>`},
+  {t:'porcelain',name:'Fortune',tag:'Creative',isNew:1,desc:'Yes or no with a little personality. Each flip comes with a one-line fortune, like “Yes, and bring a jacket.”',
+   art:`<div class="pair">${coin('porcelain',200,word('Yes','<span style="letter-spacing:.12em">BRING A JACKET</span>'))}${coin('porcelain',120,word('Not yet'))}</div>`},
+  {t:'copper',name:'Team Split',tag:'Groups',isNew:1,desc:'Type in names and flip once per person. Each person lands on side A or side B, so teams come out fair and fast.',
+   art:`<div class="pair">${coin('copper',200,`<div style="font-size:52px;width:100%;height:100%;display:flex;align-items:center">${half}</div>`)}<div style="display:flex;flex-direction:column;gap:6px;font:500 14px Inter;color:var(--fg2)"><span style="color:var(--fg);font-weight:600">A · Sam, Jo</span><span style="color:var(--fg);font-weight:600">B · Ana, Lee</span><span>Next: Max…</span></div></div>`}
+ ];
+ html=`<h2 class="page">Coin types</h2><p class="lede">Six coins in your library. Every coin works with every theme; each one is shown here in a different theme so you can see the range.</p><div class="grid">`+
+ types.map(c=>`<div class="card themed th-${c.t}"><div class="tag">${c.tag}</div>${c.isNew?'<div class="tag new">New idea</div>':''}${c.art}<div class="name" style="margin-top:auto">${c.name}</div><div class="desc">${c.desc}</div></div>`).join('')+`</div>`;
+}
+
+/* ---------- PAGE: themes ---------- */
+if(P==='themes'){
+ const T=[
+  {t:'gilded',name:'Gilded',sub:'Gold on casino felt',sw:['#0f3a2d','#e8c977','#f3e7c4','#6b4a10'],w:'YES',sm:'· MMXXVI ·'},
+  {t:'pop',name:'Pop',sub:'Bright, chunky, playful',sw:['#ffd23f','#ff8c42','#ff5d8f','#5ce1e6'],w:'Yes'},
+  {t:'oracle',name:'Oracle',sub:'Silver under a night sky',sw:['#151238','#c9b8ff','#eef0ff','#ffb8e0'],w:'Yes'},
+  {t:'copper',name:'Copper Penny',sub:'Warm copper on slate',sw:['#262e37','#f0a77a','#b8622f','#f6e2d3'],w:'YES',sm:'ONE CENT'},
+  {t:'porcelain',name:'Porcelain',sub:'Glazed white, cobalt ink',sw:['#dfe8f1','#ffffff','#1e4fa8','#13306b'],w:'Yes'},
+  {t:'jade',name:'Jade',sub:'Carved green stone',sw:['#12261f','#9fe0bf','#3a9a72','#0b3424'],w:'YES'}
+ ];
+ html=`<h2 class="page">Themes</h2><p class="lede">Each theme sets the coin material, the background, the type, and the sound the coin makes when it lands. Pop, Gilded, and Oracle are refined from round one; Copper Penny, Porcelain, and Jade are new.</p><div class="grid">`+
+ T.map(x=>`<div class="card themed th-${x.t}" style="min-height:440px">${x.t=='gilded'||x.t=='copper'||x.t=='jade'?'':''}<div style="margin-top:20px">${coin(x.t,210,word(x.w,x.sm||''))}</div><div class="name" style="margin-top:auto">${x.name}</div><div class="fontline">Aa<span>${x.sub}</span></div><div class="swatches">${x.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>`).join('')+`</div>`;
+}
+
+/* ---------- PAGE: phone library + spinner ---------- */
+if(P==='library'){
+ const thumb=(inner,cc,cd,s=86)=>coin('pop',s,inner,`--cc:${cc};--cd:${cd}`);
+ const sw=(bg,inner='')=>`<div class="sw" style="background:${bg}">${inner}</div>`;
+ const lib=`<div class="screen th-pop themed"><div class="island"></div>
+  <div class="pophead"><h1>Your coins</h1><div class="iconbtn">⚙</div></div>
+  <div class="tiles">
+   <div class="tile sel">${thumb(word('Yes'),'#ff8c42','#c4561a')}<b>Yes / No</b><span style="opacity:.8">2 sides</span></div>
+   <div class="tile">${thumb(ICON.sun,'#5ce1e6','#2a9fa4')}<b>Symbols</b><span>Sun · Moon</span></div>
+   <div class="tile">${thumb(wheel(['A','B','C','D','E'],12),'#ff5d8f','#b83a62')}<b>Dinner spinner</b><span>5 options</span></div>
+   <div class="tile">${thumb(ICON.heart.replace('class="ic"','class="ic" style="width:40%"'),'#9ee493','#5aa64f')}<b>Gut Check</b><span>2 sides</span></div>
+   <div class="tile">${thumb(word('Yes'),'#ffffff','#bbb')}<b>Fortune</b><span>2 sides</span></div>
+   <div class="tile add"><div style="font:700 34px Fredoka">+</div><b>New coin</b></div>
+  </div>
+  <div class="secttl">Theme</div>
+  <div class="themerow">${sw('#ffd23f','<div style="position:absolute;inset:10px;border-radius:50%;background:#ff8c42;border:2px solid #1d1a2f"></div>').replace('class="sw"','class="sw on"')}${sw('radial-gradient(#1b5a45,#082419)','<div style="position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#c99a33)"></div>')}${sw('#151238','<div style="position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9da2c9)"></div>')}${sw('#262e37','<div style="position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe0c8,#b8622f)"></div>')}${sw('#dfe8f1','<div style="position:absolute;inset:10px;border-radius:50%;background:#fff;border:2px solid #1e4fa8"></div>')}${sw('#12261f','<div style="position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9fbe9,#3a9a72)"></div>')}</div>
+ </div>`;
+ const spin=`<div class="screen th-pop themed"><div class="island"></div>
+  <div class="pophead"><div class="iconbtn">‹</div><h1 style="font-size:24px">Dinner spinner</h1><div class="iconbtn">✎</div></div>
+  <div class="q">Where should we eat?</div>
+  <div class="chips"><span class="chip" style="background:#ff5d8f">Tacos <i>✕</i></span><span class="chip" style="background:#5ce1e6">Sushi <i>✕</i></span><span class="chip" style="background:#ff5d8f">Pizza <i>✕</i></span><span class="chip" style="background:#5ce1e6">Thai <i>✕</i></span><span class="chip" style="background:#ff8c42">Ramen <i>✕</i></span><span class="chip" style="border-style:dashed">+ Add</span></div>
+  <div style="display:flex;justify-content:center;margin-top:26px">${spinner('pop',270,['Tacos','Sushi','Pizza','Thai','Ramen'],8.5,'--cc:#ff8c42')}</div>
+  <div class="seg"><span class="on">Spin once</span><span>Best of 3</span><span>Knock out</span></div>
+  <div style="flex:1"></div><div class="btn">Spin it</div>
+ </div>`;
+ html=`<div class="row"><div class="col"><div class="label">Coin library<small>Pick a coin, then pick a theme</small></div><div class="phone">${lib}</div></div>
+ <div class="col"><div class="label">Spinner coin<small>3–8 options. “Knock out” removes each winner until one is left</small></div><div class="phone">${spin}</div></div></div>`;
+}
+
+/* ---------- PAGE: iPad ---------- */
+if(P==='ipad'){
+ const item=(c,n,s,on)=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;${on?'background:rgba(232,201,119,.14);border:1px solid rgba(232,201,119,.35)':'border:1px solid transparent'}">${c}<div><div style="font:600 15px Inter;color:#f3e7c4">${n}</div><div style="font:400 13px Inter;color:#cdbf98">${s}</div></div></div>`;
+ const g=(inner)=>coin('gilded',44,inner);
+ html=`<div class="col"><div class="label">iPad and desktop<small>The library sits beside the coin; history and stats on the right. On desktop, press Space to flip.</small></div>
+ <div class="tablet"><div class="tscreen th-gilded themed">
+  <div style="background:rgba(0,0,0,.22);border-right:1px solid rgba(232,201,119,.18);padding:30px 16px;display:flex;flex-direction:column;gap:6px">
+   <div style="font:700 15px Cinzel;letter-spacing:.2em;color:#e8c977;padding:0 12px 16px">YOUR COINS</div>
+   ${item(g('<div class="word" style="font-size:12px">YES</div>'),'Yes / No','2 sides',1)}
+   ${item(g(ICON.sun),'Symbols','Sun · Moon')}
+   ${item(g(wheel(['','','','',''],1)),'Dinner spinner','5 options')}
+   ${item(g(ICON.heart.replace('class="ic"','class="ic" style="width:40%"')),'Gut Check','2 sides')}
+   ${item(g('<div class="word" style="font-size:12px">YES</div>'),'Fortune','2 sides')}
+   ${item(g(`<div style="font-size:12px;width:100%;height:100%;display:flex;align-items:center">${half}</div>`),'Team Split','6 people')}
+   <div style="margin-top:auto;padding:12px;border:1px dashed rgba(232,201,119,.4);border-radius:14px;text-align:center;font:600 14px Inter;color:#e8c977">+ New coin</div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;padding:44px 50px 40px;position:relative">
+   <div style="position:absolute;top:120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.25),transparent 65%)"></div>
+   <div style="font:700 26px Cinzel;letter-spacing:.22em;color:#e8c977">DECISION COIN</div>
+   <div style="width:100%;max-width:460px;margin-top:22px;padding:16px 20px;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid rgba(232,201,119,.35);font:italic 500 23px 'Cormorant Garamond'">Should I take the new job?</div>
+   <div style="margin-top:44px;position:relative">${coin('gilded',300,word('YES','· MMXXVI ·'))}</div>
+   <div style="width:220px;height:18px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(7px);margin-top:16px"></div>
+   <div style="flex:1"></div>
+   <div style="width:100%;max-width:460px;border-radius:99px;padding:20px;text-align:center;background:linear-gradient(#f0d386,#c8982f);color:#3b2805;font:700 18px Cinzel;letter-spacing:.2em;box-shadow:0 6px 0 #7d5a17">FLIP</div>
+   <div style="font:400 13px Inter;color:#cdbf98;margin-top:14px">or press Space · tap the coin · swipe up</div>
+  </div>
+  <div style="background:rgba(0,0,0,.22);border-left:1px solid rgba(232,201,119,.18);padding:30px 22px;display:flex;flex-direction:column;gap:14px">
+   <div style="font:700 15px Cinzel;letter-spacing:.2em;color:#e8c977">HISTORY</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div style="padding:14px;border-radius:14px;background:rgba(0,0,0,.2)"><div style="font:700 30px Cinzel;color:#f3d98a">7</div><div style="font:400 13px Inter;color:#cdbf98">Yes</div></div>
+    <div style="padding:14px;border-radius:14px;background:rgba(0,0,0,.2)"><div style="font:700 30px Cinzel;color:#f3d98a">5</div><div style="font:400 13px Inter;color:#cdbf98">No</div></div>
+   </div>
+   ${[['Take the new job?','YES','Just now'],['Gym tonight?','NO','2h ago'],['Text them back?','YES','Yesterday'],['Tacos or sushi?','SUSHI','Yesterday'],['Paint it blue?','YES','Mon']].map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(232,201,119,.15)"><div><div style="font:500 14px Inter;color:#f3e7c4">${r[0]}</div><div style="font:400 12px Inter;color:#cdbf98">${r[2]}</div></div><div style="font:700 13px Cinzel;letter-spacing:.1em;color:#e8c977">${r[1]}</div></div>`).join('')}
+  </div>
+ </div></div></div>`;
+}
+
+document.body.insertAdjacentHTML('beforeend',html);
+</script>
+</body>
+</html>
