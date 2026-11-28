@@ -59,7 +59,7 @@ button{cursor:pointer;background:none;border:0}
 .apptitle h1{font-family:var(--disp);font-weight:var(--disp-weight);font-style:var(--disp-style);text-transform:var(--disp-case);letter-spacing:var(--disp-ls);font-size:clamp(18px,4.6vw,24px);color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .apptitle p{font-size:13px;color:var(--fg2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.controls{width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.controls{width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px;margin-top:14px;position:relative;z-index:2}
 .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
 .chip{font-size:14px;font-weight:500;padding:6px 12px;border-radius:99px;border:var(--field-border);background:var(--field);display:inline-flex;align-items:center;gap:6px;max-width:100%}
 .chip b{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-weight:600}
@@ -69,8 +69,10 @@ button{cursor:pointer;background:none;border:0}
 .seg button{flex:1;padding:8px 6px;border-radius:99px;font-size:13.5px;font-weight:500;white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--chip-on-bg);color:var(--chip-on-fg)}
 
-.arena{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-.pointer{width:0;height:0;border-left:calc(var(--size)*.055) solid transparent;border-right:calc(var(--size)*.055) solid transparent;border-top:calc(var(--size)*.085) solid var(--acc);margin-bottom:calc(var(--size)*-.05);position:relative;z-index:4;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+/* The coin is pinned to the exact vertical middle of the stage; coinSize() keeps it clear of the controls and buttons. */
+.arena{position:absolute;left:0;right:0;top:50%;height:var(--size);margin-top:calc(var(--size)/-2);display:flex;justify-content:center;pointer-events:none;z-index:1}
+.arena .coin{pointer-events:auto}
+.pointer{position:absolute;left:50%;top:calc(var(--size)*-.06);transform:translateX(-50%);width:0;height:0;border-left:calc(var(--size)*.055) solid transparent;border-right:calc(var(--size)*.055) solid transparent;border-top:calc(var(--size)*.085) solid var(--acc);z-index:4;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
 .coin{width:var(--size);height:var(--size);position:relative;perspective:1200px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;flex:none}
 .tosser,.flipper{position:absolute;inset:0;transform-style:preserve-3d}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:50%}
@@ -94,11 +96,11 @@ button{cursor:pointer;background:none;border:0}
 .wheel{position:absolute;inset:var(--inset);border-radius:50%;overflow:hidden;transform-origin:50% 50%;will-change:transform;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .wheel svg{width:100%;height:100%;display:block}
 .veil{position:absolute;inset:var(--inset);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--lab-font);font-weight:700;font-size:calc(var(--size)*.3);color:var(--ink);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(255,255,255,.08);transition:opacity .5s}
-.gshadow{width:calc(var(--size)*.62);height:calc(var(--size)*.06);border-radius:50%;background:rgba(0,0,0,.38);filter:blur(8px);margin-top:calc(var(--size)*.03)}
+.gshadow{position:absolute;left:50%;top:calc(var(--size)*1.02);transform:translateX(-50%);width:calc(var(--size)*.62);height:calc(var(--size)*.06);border-radius:50%;background:rgba(0,0,0,.38);filter:blur(8px)}
 .glow .face img{filter:drop-shadow(0 0 calc(var(--size)*.12) rgba(170,150,255,.45))}
 .drop .face img{filter:drop-shadow(0 calc(var(--size)*.07) calc(var(--size)*.06) rgba(0,0,0,.45))}
 
-.result{min-height:92px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;max-width:520px}
+.result{margin-top:auto;position:relative;z-index:2;min-height:92px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;max-width:520px}
 .result .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg2);font-weight:600}
 .result .big{font-family:var(--disp);font-weight:var(--disp-weight);font-style:var(--disp-style);font-size:clamp(34px,10vw,52px);line-height:1.05;color:var(--fg);overflow-wrap:anywhere}
 .result .sub{font-size:14px;color:var(--fg2);max-width:420px;line-height:1.4}
@@ -383,11 +385,16 @@ function applyTheme(){
   document.body.style.background=th.v['--bg'];
   const m=document.querySelector('meta[name="theme-color"]'); if(m)m.content=th.color;
 }
+/* Largest coin that fits centered on the stage without touching the controls above or the result and buttons below. */
 function coinSize(){
-  const a=$('#arena'); if(!a)return 260;
-  const w=a.clientWidth, h=a.clientHeight;
-  const ptr=cur().type==='spinner'?.1:0;
-  return Math.max(120,Math.floor(Math.min(w*.78,h/(1.12+ptr),380)));
+  const st=$('#stage'); if(!st)return 260;
+  const cs=getComputedStyle(st), pt=parseFloat(cs.paddingTop), pb=parseFloat(cs.paddingBottom);
+  const W=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight), H=st.clientHeight;
+  const top=pt+$('.topbar').offsetHeight+14+$('.controls').offsetHeight;
+  const bottom=pb+$('#result').offsetHeight+10+$('.actions').offsetHeight;
+  const room=H/2-Math.max(top,bottom)-12;           // free space from the middle to the nearest edge content
+  const extra=cur().type==='spinner'?.14:.1;         // pointer above / shadow below the coin
+  return Math.max(120,Math.floor(Math.min(W*.92,2*room/(1+extra),460)));
 }
 function renderArena(){
   const c=cur(), th=theme(), size=coinSize();
