@@ -60,8 +60,6 @@ button{cursor:pointer;background:none;border:0}
 .apptitle p{font-size:13px;color:var(--fg2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .controls{width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.qfield{width:100%;border-radius:var(--radius);border:var(--field-border);background:var(--field);box-shadow:var(--field-shadow);padding:13px 16px;font-size:17px;outline:none}
-.qfield::placeholder{color:var(--fg2);opacity:.8}
 .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
 .chip{font-size:14px;font-weight:500;padding:6px 12px;border-radius:99px;border:var(--field-border);background:var(--field);display:inline-flex;align-items:center;gap:6px;max-width:100%}
 .chip b{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-weight:600}
@@ -101,7 +99,6 @@ button{cursor:pointer;background:none;border:0}
 .drop .face img{filter:drop-shadow(0 calc(var(--size)*.07) calc(var(--size)*.06) rgba(0,0,0,.45))}
 
 .result{min-height:92px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;max-width:520px}
-.result .askq{font-size:15px;color:var(--fg);opacity:.85;font-style:italic;margin-bottom:4px;max-width:420px;overflow-wrap:anywhere}
 .result .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg2);font-weight:600}
 .result .big{font-family:var(--disp);font-weight:var(--disp-weight);font-style:var(--disp-style);font-size:clamp(34px,10vw,52px);line-height:1.05;color:var(--fg);overflow-wrap:anywhere}
 .result .sub{font-size:14px;color:var(--fg2);max-width:420px;line-height:1.4}
@@ -193,7 +190,7 @@ button{cursor:pointer;background:none;border:0}
 .dangerbtn{border-radius:999px;padding:14px;text-align:center;color:#ff9a9a;font-weight:600}
 .confirm{border:1px solid #ff9a9a55;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:14px}
 
-@media (max-height:700px){.result{min-height:76px}.controls{margin-top:8px;gap:8px}.qfield{padding:10px 14px}}
+@media (max-height:700px){.result{min-height:76px}.controls{margin-top:8px;gap:8px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -209,7 +206,6 @@ button{cursor:pointer;background:none;border:0}
       <span class="spacer-btn" id="histSpacer"></span>
     </div>
     <div class="controls">
-      <input class="qfield" id="question" type="text" maxlength="90" placeholder="What are you deciding? (optional)" aria-label="What are you deciding? Shown with the answer and saved in history" autocomplete="off" enterkeyhint="done">
       <div class="chips" id="chips"></div>
       <div class="seg" id="modes" role="group" aria-label="Mode"></div>
     </div>
@@ -245,7 +241,7 @@ const THEMES={
   v:{'--bg':'#0f3a2d','--bg-img':`url(${IMG}bg-gilded-felt.jpg)`,'--fg':'#f3e7c4','--fg2':'#cdbf98','--acc':'#e8c977','--line':'rgba(232,201,119,.3)','--panel':'rgba(0,0,0,.3)','--field':'rgba(0,0,0,.28)','--btn-bg':'linear-gradient(#f0d386,#c8982f)','--btn-fg':'#3b2805','--btn-shadow':'0 6px 0 #7d5a17','--btn-ls':'.2em','--btn-case':'uppercase','--chip-on-bg':'#e8c977','--chip-on-fg':'#2a1c04','--disp':'Cinzel,serif','--disp-case':'uppercase','--disp-ls':'.2em','--body':'Inter,system-ui,sans-serif','--sheet':'#0e2a20',
    '--ink':'#6b4a10','--lab-font':'Cinzel,serif','--lab-weight':'700','--lab-style':'normal','--lab-case':'uppercase','--lab-ls':'.04em','--lab-shadow':'0 1px 0 #ffe9a3,0 -1px 0 #7a5413','--icon-shadow':'0 1px 0 #ffe9a3','--inset':'16%','--edge':'#a8781f'},
   wheel:['#f1d27a','#c9993a','#4b330a'],cls:'drop'},
- oracle:{name:'Oracle',blank:'coin-oracle-blank',title:'Oracle',tag:'Ask a question. Trust the coin.',eyebrow:'The coin answers',color:'#151238',sound:{f:2900,d:1.6,type:'bell'},
+ oracle:{name:'Oracle',blank:'coin-oracle-blank',title:'Oracle',tag:'Trust the coin.',eyebrow:'The coin answers',color:'#151238',sound:{f:2900,d:1.6,type:'bell'},
   v:{'--bg':'#151238','--bg-img':`url(${IMG}bg-oracle-sky.jpg)`,'--fg':'#ffffff','--fg2':'#b6b0e3','--acc':'#c9b8ff','--line':'rgba(255,255,255,.16)','--panel':'rgba(10,8,40,.45)','--field':'rgba(255,255,255,.07)','--btn-bg':'linear-gradient(90deg,#b8a6ff,#ffb8e0)','--btn-fg':'#1a1640','--btn-shadow':'0 10px 30px -6px rgba(200,160,255,.6)','--btn-font':"'DM Sans',sans-serif",'--btn-ls':'.02em','--chip-on-bg':'#c9b8ff','--chip-on-fg':'#1a1640','--disp':"Fraunces,serif",'--disp-style':'italic','--disp-weight':'600','--disp-case':'none','--disp-ls':'0','--body':"'DM Sans',system-ui,sans-serif",'--sheet':'#16133a',
    '--ink':'#2b2760','--lab-font':'Fraunces,serif','--lab-weight':'600','--lab-style':'italic','--lab-case':'none','--lab-ls':'0','--lab-shadow':'0 1px 0 rgba(255,255,255,.85)','--icon-shadow':'0 1px 0 rgba(255,255,255,.85)','--inset':'21%','--edge':'#b9bddc'},
   wheel:['#f1f2ff','#c7c9ea','#2b2760'],cls:'glow'},
@@ -433,7 +429,6 @@ function renderControls(){
   $('#flipBtn').textContent=c.type==='spinner'?'Spin':c.type==='teams'?'Split teams':S.theme==='oracle'?'Reveal':S.theme==='copper'?'Flip the penny':'Flip';
   const desk=matchMedia('(hover:hover)').matches;
   $('#hint').textContent=(c.type==='spinner'?'Tap the coin to spin':'Tap the coin or swipe up')+(desk?' · or press Space':'');
-  $('#question').value=S.q;
 }
 function coinThumb(c,t){
   const th=THEMES[t];
@@ -464,7 +459,7 @@ function histHTML(){
   const stats=keys.length?`<div class="stats">${keys.slice(0,8).map(k=>`<div class="stat"><b>${counts[k]||0}</b><span>${esc(k)}</span></div>`).join('')}</div>`:'';
   const rows=history.slice(0,30).map(h=>`<div class="hrow"><div style="min-width:0"><div class="q">${esc(h.q||h.name)}</div><div class="t">${ago(h.t)}${h.q?' · '+esc(h.name):''}</div></div><div class="r">${esc(h.r)}</div></div>`).join('');
   return `<div class="ptitle">History</div>${mine.length?`<div class="sect" style="padding-top:4px">${esc(c.name)} · last ${mine.length}</div>`:''}${mine.length?stats:''}
-   <div class="sect">Recent flips</div>${rows||'<div class="empty">Your flips show up here. Ask a question and flip to start.</div>'}
+   <div class="sect">Recent flips</div>${rows||'<div class="empty">Your flips show up here. Flip the coin to start.</div>'}
    ${history.length?'<button class="linkbtn" data-clear>Clear history</button>':''}`;
 }
 function ago(t){const s=(Date.now()-t)/1000;if(s<60)return 'Just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';const d=new Date(t);return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}
@@ -478,7 +473,7 @@ function renderAll(){applyTheme();renderControls();renderArena();renderPanels()}
 /* ================= results ================= */
 function showResult(html){const r=$('#result');r.innerHTML=html;r.firstElementChild&&r.firstElementChild.classList.add('pop-in')}
 function clearResult(){$('#result').innerHTML=''}
-function logResult(r){const c=cur();history.unshift({t:Date.now(),coin:c.id,name:c.name,q:S.q.trim(),r});saveHist();const h=histHTML();$('#hist').innerHTML=h;$('#histSheet').innerHTML=h}
+function logResult(r){const c=cur();history.unshift({t:Date.now(),coin:c.id,name:c.name,r});saveHist();const h=histHTML();$('#hist').innerHTML=h;$('#histSheet').innerHTML=h}
 
 /* ================= sound ================= */
 let actx=null;
@@ -595,8 +590,7 @@ async function go(){
     else await runTwoSided(c);
   }finally{busy=false;$('#flipBtn').disabled=false}
 }
-const askLine=()=>S.q.trim()?`<div class="askq">“${esc(S.q.trim())}”</div>`:'';
-const resultHTML=(eyebrow,big,sub='',extra='')=>`<div>${askLine()}<div class="eyebrow">${esc(eyebrow)}</div><div class="big">${esc(big)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}${extra}</div>`;
+const resultHTML=(eyebrow,big,sub='',extra='')=>`<div><div class="eyebrow">${esc(eyebrow)}</div><div class="big">${esc(big)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}${extra}</div>`;
 async function runTwoSided(c){
   const names=sideNames(c);
   if(S.mode==='best3'){
@@ -660,7 +654,7 @@ async function runTeams(c){
   const first=rnd(2);
   order.forEach((n,i)=>((i%2===0)===(first===0)?A:B).push(n));
   await flipTo(first);
-  showResult(`<div style="width:100%">${askLine()}<div class="eyebrow">Teams</div><div class="teams"><div class="team"><b>${esc(c.teams[0])}</b><span>${A.map(esc).join(', ')}</span></div><div class="team"><b>${esc(c.teams[1])}</b><span>${B.map(esc).join(', ')}</span></div></div></div>`);
+  showResult(`<div style="width:100%"><div class="eyebrow">Teams</div><div class="teams"><div class="team"><b>${esc(c.teams[0])}</b><span>${A.map(esc).join(', ')}</span></div><div class="team"><b>${esc(c.teams[1])}</b><span>${B.map(esc).join(', ')}</span></div></div></div>`);
   logResult(`${A.length} v ${B.length}`);
 }
 
@@ -681,8 +675,6 @@ document.addEventListener('keydown',e=>{
   if(e.code==='Space'||e.key==='Enter'){e.preventDefault();go()}
 });
 $('#flipBtn').onclick=go;
-$('#question').addEventListener('input',e=>{S.q=e.target.value;saveState()});
-$('#question').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 $('#chips').addEventListener('click',e=>{if(e.target.closest('[data-editcur]')&&!busy)openEditor(cur().id)});
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b||busy)return;S.mode=b.dataset.mode;saveState();renderControls();clearResult()});
 
