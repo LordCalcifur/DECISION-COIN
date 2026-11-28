@@ -42,7 +42,26 @@ Then open http://localhost:5173.
 - After changing anything the offline cache should pick up, bump the `CACHE` name in `app/sw.js` (for example `decision-coin-v7`) so installed copies update.
 - New or changed images: put the full-size file in `assets/generated/`, add it to `assets/optimize.sh`, and run `zsh assets/optimize.sh`.
 
+## Branches
+
+- **main** is the live version: whatever is on main is what your phone app shows.
+- **v0.2** (and later version branches) is where new work happens. When a version is ready, merge it into main and push.
+
 ## Publishing
 
-- **claude.ai Artifact:** run `zsh build-artifact.sh`, then publish `dist-artifact/index.html` with the images from `app/img/`.
-- **As a website / home-screen app:** host the `app/` folder on any HTTPS static host (GitHub Pages, Netlify, Cloudflare Pages). On iPhone or iPad, open it in Safari and choose Share → Add to Home Screen.
+### GitHub Pages (the phone app)
+
+`.github/workflows/pages.yml` publishes the `app/` folder every time **main** is pushed.
+
+One-time setup:
+
+1. Publish the repository from GitHub Desktop with **main** checked out. It must be public for free GitHub Pages.
+2. On github.com, open the repository's **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Open the **Actions** tab and re-run "Publish to GitHub Pages" (or push main again). The site appears at `https://<your-username>.github.io/<repository-name>/`.
+4. On iPhone or iPad, open that address in Safari and choose **Share → Add to Home Screen**.
+
+To update the phone app: merge your version branch into main in GitHub Desktop (**Branch → Merge into current branch** while on main), then **Push origin**. The site updates in about a minute; the installed app picks it up the next time it opens. Bump the `CACHE` name in `app/sw.js` with each release so offline copies refresh.
+
+### claude.ai Artifact
+
+Run `zsh build-artifact.sh`, then publish `dist-artifact/index.html` with the images from `app/img/`.
