@@ -1,5 +1,5 @@
 // Offline support: caches the app shell and images so the coin works without a connection.
-const CACHE = 'decision-coin-v11';
+const CACHE = 'decision-coin-v12';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'img/bg-gilded-felt.jpg', 'img/bg-oracle-sky.jpg',
