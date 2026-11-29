@@ -5,10 +5,10 @@ cd "$(dirname "$0")"
 OUT=../app/img
 mkdir -p $OUT
 for f in coin-gilded-blank coin-gilded-yes coin-pop-blank coin-oracle-blank coin-oracle-sun coin-oracle-moon \
-         coin-copper-blank coin-porcelain-blank coin-jade-blank; do
+         coin-copper-blank coin-crypt-blank coin-jade-blank; do
   sips -Z 640 generated/$f.png --out $OUT/$f.png >/dev/null && echo "ok  $f.png"
 done
-for f in bg-gilded-felt bg-oracle-sky; do
+for f in bg-gilded-felt bg-oracle-sky bg-crypt; do
   sips -Z 1600 -s format jpeg -s formatOptions 78 generated/$f.png --out $OUT/$f.jpg >/dev/null && echo "ok  $f.jpg"
 done
 for s in 180 192 512; do

@@ -16,7 +16,7 @@
 <title>Decision Coin</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Fredoka:wght@500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,500&family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Fredoka:wght@500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,500&family=IM+Fell+English+SC&family=Pirata+One&display=swap">
 <style>
 /* Layout: one stage (coin) with a coin library on the left and history on the right.
    Phones show the stage alone and open the library/history as sheets.
@@ -263,10 +263,10 @@ const THEMES={
   v:{'--bg':'#262e37','--bg-img':'radial-gradient(110% 70% at 50% 42%,#46525f,#2a323c 55%,#161b21)','--fg':'#f6e2d3','--fg2':'#c2a796','--acc':'#f0a77a','--line':'rgba(240,167,122,.3)','--panel':'rgba(0,0,0,.25)','--field':'rgba(0,0,0,.22)','--btn-bg':'linear-gradient(#f4b38c,#c46d40)','--btn-fg':'#3a1708','--btn-shadow':'0 6px 0 #7a3a1a','--btn-ls':'.02em','--chip-on-bg':'#f0a77a','--chip-on-fg':'#3a1708','--disp':"'Playfair Display',serif",'--disp-case':'none','--disp-ls':'0','--body':'Inter,system-ui,sans-serif','--sheet':'#232a32',
    '--ink':'#5a2a12','--lab-font':"'Playfair Display',serif",'--lab-weight':'700','--lab-style':'normal','--lab-case':'uppercase','--lab-ls':'.04em','--lab-shadow':'0 1px 0 rgba(255,214,186,.75),0 -1px 0 rgba(60,20,5,.7)','--icon-shadow':'0 1px 0 rgba(255,214,186,.75)','--winset':'8.3% 8.3% 7.8% 7.8%','--inset':'14%','--edge':'#8a4321'},
   wheel:['#f2b08a','#c46d40','#4d230d'],cls:'drop'},
- porcelain:{name:'Porcelain',blank:'coin-porcelain-blank',title:'Decide',tag:'One flip, no second-guessing',eyebrow:'Decided',color:'#dfe8f1',sound:{f:3400,d:.45,type:'ceramic'},
-  v:{'--bg':'#dfe8f1','--bg-img':'radial-gradient(100% 70% at 50% 40%,#f2f6fb,#dfe8f1 60%,#c9d6e6)','--fg':'#13306b','--fg2':'#4d6491','--acc':'#1e4fa8','--line':'rgba(30,79,168,.22)','--panel':'rgba(255,255,255,.5)','--field':'#ffffff','--btn-bg':'#1e4fa8','--btn-fg':'#ffffff','--btn-shadow':'0 10px 24px -8px rgba(30,79,168,.6)','--btn-font':"'DM Sans',sans-serif",'--btn-weight':'500','--btn-ls':'.02em','--chip-on-bg':'#1e4fa8','--chip-on-fg':'#fff','--disp':"'DM Serif Display',serif",'--disp-weight':'400','--disp-case':'none','--disp-ls':'0','--body':"'DM Sans',system-ui,sans-serif",'--sheet':'#f4f7fb',
-   '--ink':'#1e4fa8','--lab-font':"'DM Serif Display',serif",'--lab-weight':'400','--lab-style':'normal','--lab-case':'none','--lab-ls':'0','--lab-shadow':'none','--icon-shadow':'0 0 0 transparent','--winset':'5.1% 5.3% 4.9% 4.7%','--inset':'21%','--edge':'#9db3db'},
-  wheel:['#ffffff','#d3def3','#1e4fa8'],cls:'drop'},
+ crypt:{name:'The Crypt',blank:'coin-crypt-blank',title:'The Crypt',tag:'Let the bones decide',eyebrow:'The bones decree',color:'#140b06',sound:{f:174,d:2.6,type:'toll'},
+  v:{'--bg':'#140b06','--bg-img':`url(${IMG}bg-crypt.jpg)`,'--fg':'#f6e3c4','--fg2':'#c9a57a','--acc':'#ffb347','--line':'rgba(255,179,71,.28)','--panel':'rgba(20,10,4,.55)','--field':'rgba(255,220,170,.07)','--field-border':'1px solid rgba(255,179,71,.28)','--btn-bg':'linear-gradient(180deg,#ffcf7a,#d9822b)','--btn-fg':'#2a1405','--btn-shadow':'0 10px 30px -8px rgba(255,160,60,.75)','--btn-font':"'Pirata One',serif",'--btn-weight':'400','--btn-ls':'.06em','--chip-on-bg':'#ffb347','--chip-on-fg':'#2a1405','--disp':"'Pirata One',serif",'--disp-weight':'400','--disp-case':'none','--disp-ls':'.02em','--body':"'DM Sans',system-ui,sans-serif",'--sheet':'#1c110a',
+   '--ink':'#4a2a10','--lab-font':"'IM Fell English SC',serif",'--lab-weight':'400','--lab-style':'normal','--lab-case':'none','--lab-ls':'.02em','--lab-shadow':'0 1px 0 rgba(255,240,210,.6)','--icon-shadow':'0 1px 0 rgba(255,240,210,.5)','--winset':'15.6%','--inset':'22%','--edge':'#b8935c'},
+  wheel:['#ead2a4','#d8b67e','#4a2a10'],cls:'drop'},
  jade:{name:'Jade',blank:'coin-jade-blank',title:'Jade Coin',tag:'Calm mind, clear choice',eyebrow:'The stone says',color:'#142b23',sound:{f:1300,d:.3,type:'stone'},
   v:{'--bg':'#142b23','--bg-img':'radial-gradient(110% 70% at 50% 42%,#24493d,#142b23 55%,#0a1612)','--fg':'#dff5e9','--fg2':'#93bba7','--acc':'#8fe0b8','--line':'rgba(143,224,184,.25)','--panel':'rgba(0,0,0,.25)','--field':'rgba(0,0,0,.22)','--btn-bg':'linear-gradient(#a8e6c6,#4fa883)','--btn-fg':'#08291c','--btn-shadow':'0 6px 0 #1f6448','--btn-font':'Inter,sans-serif','--btn-weight':'600','--btn-ls':'.02em','--chip-on-bg':'#8fe0b8','--chip-on-fg':'#08291c','--disp':"'Cormorant Garamond',serif",'--disp-case':'none','--disp-ls':'.02em','--body':'Inter,system-ui,sans-serif','--sheet':'#10241d',
    '--ink':'#0b3424','--lab-font':"'Cormorant Garamond',serif",'--lab-weight':'700','--lab-style':'normal','--lab-case':'uppercase','--lab-ls':'.06em','--lab-shadow':'0 1px 0 rgba(220,255,236,.65),0 -1px 1px rgba(0,0,0,.45)','--icon-shadow':'0 1px 0 rgba(220,255,236,.65)','--winset':'15.5% 15.5% 15.5% 15.5%','--inset':'15%','--edge':'#1f6448'},
@@ -315,6 +315,7 @@ const DEFAULT_COINS=[
 /* ================= state ================= */
 let coins=store.get('coins',null)||DEFAULT_COINS.map(c=>({...c}));
 let S=Object.assign({theme:'gilded',coin:'yesno',mode:'once',sound:true,q:''},store.get('state',{}));
+if(S.theme==='porcelain')S.theme='crypt';  // Porcelain was replaced by The Crypt
 if(!THEMES[S.theme])S.theme='gilded';
 if(!coins.find(c=>c.id===S.coin))S.coin=coins[0].id;
 let history=store.get('history',[]);
@@ -505,7 +506,14 @@ function whoosh(){const a=ac();if(!a)return;const len=.35,b=a.createBuffer(1,a.s
 function land(){
   const a=ac();if(!a)return;const {f,d,type}=theme().sound,t=a.currentTime;
   if(type==='boing'){const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(f*1.8,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.25);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d);return}
-  const partials=type==='bell'?[1,2.0,2.76,4.07]:type==='ceramic'?[1,1.6,2.9]:type==='stone'?[1,1.3]:[1,1.48,2.37,3.1];
+  if(type==='toll'){
+    [[1,.2],[2.01,.09],[2.4,.07],[3.02,.05],[4.18,.03]].forEach(([p,amp],i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*p;o.detune.value=i?(i%2?6:-6):0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d/(1+i*.35));o.connect(g).connect(a.destination);o.start(t);o.stop(t+d)});
+    const o=a.createOscillator(),v=a.createOscillator(),vg=a.createGain(),g=a.createGain(),t0=t+.25;   // ghost
+    o.type='sine';o.frequency.setValueAtTime(620,t0);o.frequency.exponentialRampToValueAtTime(300,t0+1.3);
+    v.frequency.value=5.5;vg.gain.value=14;v.connect(vg).connect(o.frequency);
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.045,t0+.35);g.gain.exponentialRampToValueAtTime(.0001,t0+1.4);
+    o.connect(g).connect(a.destination);o.start(t0);v.start(t0);o.stop(t0+1.45);v.stop(t0+1.45);return}
+  const partials=type==='bell'?[1,2.0,2.76,4.07]:type==='stone'?[1,1.3]:[1,1.48,2.37,3.1];
   partials.forEach((p,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*p;const amp=(type==='stone'?.18:.12)/(i+1);g.gain.setValueAtTime(amp,t);g.gain.exponentialRampToValueAtTime(.0001,t+d/(1+i*.4));o.connect(g).connect(a.destination);o.start(t);o.stop(t+d)});
   // second, smaller bounce
   if(type!=='stone'){setTimeout(()=>{const t2=a.currentTime;const o=a.createOscillator(),g=a.createGain();o.frequency.value=f*1.02;g.gain.setValueAtTime(.05,t2);g.gain.exponentialRampToValueAtTime(.0001,t2+d*.5);o.connect(g).connect(a.destination);o.start(t2);o.stop(t2+d*.5)},120)}
@@ -540,7 +548,7 @@ async function flipTo(side,{edge=false,quick=false,spark=true}={}){
 }
 
 /* Anime-style sparkle burst over the coin when it lands. */
-const SPARK_COLORS={gilded:['#fff7d6','#ffcf4a'],oracle:['#ffffff','#b9a2ff'],pop:['#ffffff','#ff5d8f','#1d1a2f'],copper:['#fff3ea','#ff9f68'],porcelain:['#ffffff','#3f78e0','#1e4fa8'],jade:['#f2fff8','#5fe0a8']};
+const SPARK_COLORS={gilded:['#fff7d6','#ffcf4a'],oracle:['#ffffff','#b9a2ff'],pop:['#ffffff','#ff5d8f','#1d1a2f'],copper:['#fff3ea','#ff9f68'],crypt:['#fff4d6','#ffb347','#ff7a1a'],jade:['#f2fff8','#5fe0a8']};
 const STAR='M50 0C53 36 64 47 100 50C64 53 53 64 50 100C47 64 36 53 0 50C36 47 47 36 50 0Z';
 function sparkle({small=false}={}){
   const coin=$('#coin');if(!coin)return;

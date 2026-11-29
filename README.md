@@ -6,7 +6,7 @@ A decision coin for iPhone, iPad, and desktop. Flip a coin, spin a wheel for mor
 
 - **Six coin types:** Yes / No, Symbols (pick any two of 12 symbols), Spinner (3–8 options), Gut Check, Fortune, and Team Split
 - **Modes:** flip once, best of 3, and elimination (spinner only)
-- **Six themes:** Gilded, Oracle, Pop, Copper Penny, Porcelain, and Jade, each with its own coin art, fonts, colors, and landing sound
+- **Six themes:** Gilded, Oracle, Pop, Copper Penny, The Crypt, and Jade, each with its own coin art, fonts, colors, and landing sound
 - **Your own coins:** create, edit, and delete coins; edit the current coin from the pencil chip above the coin
 - **History:** recent flips and per-coin totals, saved on each device (browser local storage)
 - **Installable:** works as a home-screen app with offline support when hosted over HTTPS
