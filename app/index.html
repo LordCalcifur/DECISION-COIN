@@ -60,7 +60,15 @@ button{cursor:pointer;background:none;border:0}
 .apptitle p{font-size:13px;color:var(--fg2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .controls{width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px;margin-top:14px;position:relative;z-index:2}
-.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+/* One row for every coin (scrolls sideways if long), so the controls are the same height and every coin gets the same size. */
+.chips{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 2px;margin:0 -2px;overscroll-behavior-x:contain}
+.chips::-webkit-scrollbar{display:none}
+.chips>:first-child{margin-left:auto}.chips>:last-child{margin-right:auto}
+.chips .chip{flex:none;white-space:nowrap}
+.chips.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.chips.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px);mask-image:linear-gradient(90deg,transparent,#000 34px)}
+.chips.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}
+.chip.icononly{padding:6px 9px}
 .chip{font-size:14px;font-weight:500;padding:6px 12px;border-radius:99px;border:var(--field-border);background:var(--field);display:inline-flex;align-items:center;gap:6px;max-width:100%}
 .chip b{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-weight:600}
 .chip.out{opacity:.4;text-decoration:line-through}
@@ -386,6 +394,9 @@ function applyTheme(){
   const m=document.querySelector('meta[name="theme-color"]'); if(m)m.content=th.color;
 }
 /* Largest coin that fits centered on the stage without touching the controls above or the result and buttons below. */
+/* Fade the chip row's edge when more chips are hidden off that side. */
+function chipFade(){const el=$('#chips');if(!el)return;const max=el.scrollWidth-el.clientWidth;
+  el.classList.toggle('more-l',el.scrollLeft>2);el.classList.toggle('more-r',el.scrollLeft<max-2)}
 function coinSize(){
   const st=$('#stage'); if(!st)return 260;
   const cs=getComputedStyle(st), pt=parseFloat(cs.paddingTop), pb=parseFloat(cs.paddingBottom);
@@ -393,7 +404,7 @@ function coinSize(){
   const top=pt+$('.topbar').offsetHeight+14+$('.controls').offsetHeight;
   const bottom=pb+$('#result').offsetHeight+10+$('.actions').offsetHeight;
   const room=H/2-Math.max(top,bottom)-12;           // free space from the middle to the nearest edge content
-  const extra=cur().type==='spinner'?.14:.1;         // pointer above / shadow below the coin
+  const extra=.12;                                   // room for the pointer above / shadow below, same for every coin so they match
   return Math.max(120,Math.floor(Math.min(W*.92,2*room/(1+extra),460)));
 }
 function renderArena(){
@@ -426,8 +437,13 @@ function renderControls(){
   else if(c.type==='symbols'){const p=symsOf(c);chips=[0,1].map(i=>`<span class="chip"><b>${SYMNAME[p[i]]}</b>${esc(c.meanings[i])}</span>`).join('')}
   else chips=[0,1].map(i=>`<span class="chip"><b>${i?'Tails':'Heads'}</b>${esc(c.sides[i])}</span>`).join('');
   const editWhat=c.type==='spinner'?'Edit options':c.type==='symbols'?'Edit symbols':c.type==='teams'?'Edit names':'Edit sides';
-  chips+=`<button class="chip editchip" data-editcur><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>${editWhat}</button>`;
+  const pencil=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>`;
+  // Long lists (spinner options, team names) put a round pencil button first so it never scrolls out of sight.
+  const long=c.type==='spinner'||c.type==='teams';
+  chips=long?`<button class="chip editchip icononly" data-editcur aria-label="${editWhat}" title="${editWhat}">${pencil}</button>`+chips
+            :chips+`<button class="chip editchip" data-editcur>${pencil}${editWhat}</button>`;
   $('#chips').innerHTML=chips;
+  chipFade();
   // modes
   const modes=c.type==='spinner'?[['once','Spin once'],['best3','Best of 3'],['elim','Elimination']]:c.type==='teams'?[]:c.type==='gut'?[]:[['once','Flip once'],['best3','Best of 3']];
   if(!modes.find(m=>m[0]===S.mode))S.mode='once';
@@ -682,6 +698,8 @@ document.addEventListener('keydown',e=>{
   if(e.code==='Space'||e.key==='Enter'){e.preventDefault();go()}
 });
 $('#flipBtn').onclick=go;
+$('#chips').addEventListener('scroll',chipFade,{passive:true});
+addEventListener('resize',chipFade);
 $('#chips').addEventListener('click',e=>{if(e.target.closest('[data-editcur]')&&!busy)openEditor(cur().id)});
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b||busy)return;S.mode=b.dataset.mode;saveState();renderControls();clearResult()});
 
