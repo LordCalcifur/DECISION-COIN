@@ -4,3 +4,5 @@
 # Local tool settings (contain machine-specific paths)
 .claude/
 
+# Build output: regenerate with ./build-artifact.sh
+dist-artifact/

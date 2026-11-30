@@ -21,6 +21,7 @@ app/                  The app itself (static files, no build step)
 assets/
   generated/          Full-size images generated with Higgsfield (source art)
   optimize.sh         Makes the web-sized copies in app/img/
+build-artifact.sh     Builds dist-artifact/ for publishing as a claude.ai Artifact
 ```
 
 ## Run it locally
@@ -38,6 +39,7 @@ Then open http://localhost:5173.
 - Edit `app/index.html`. Themes live in the `THEMES` object, coin types in `TYPES` and `DEFAULT_COINS`, and symbols in `SYM`.
 - After changing anything the offline cache should pick up, bump the `CACHE` name in `app/sw.js` (for example `decision-coin-v11`) so installed copies update.
 - New or changed images: put the full-size file in `assets/generated/`, add it to `assets/optimize.sh`, and run `zsh assets/optimize.sh`.
+- To refresh the claude.ai Artifact copy, run `./build-artifact.sh` and publish `dist-artifact/index.html` with the images from `app/img/`. The Artifact doesn't update on its own.
 
 ## Branches
 
