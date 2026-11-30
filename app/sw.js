@@ -1,12 +1,12 @@
 // Offline support: caches the app shell and images so the coin works without a connection.
-const CACHE = 'decision-coin-v13';
+const CACHE = 'decision-coin-v14';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'img/bg-gilded-felt.jpg', 'img/bg-oracle-sky.jpg', 'img/bg-crypt.jpg',
   'img/coin-gilded-blank.png', 'img/coin-gilded-yes.png', 'img/coin-pop-blank.png',
   'img/coin-oracle-blank.png', 'img/coin-oracle-sun.png', 'img/coin-oracle-moon.png',
   'img/coin-copper-blank.png', 'img/coin-crypt-blank.png', 'img/coin-jade-blank.png',
-  'img/icon-180.png', 'img/icon-192.png', 'img/icon-512.png'
+  'img/icon-180.png', 'img/icon-192.png', 'img/icon-512.png', 'img/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', e => {

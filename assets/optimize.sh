@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Makes web-sized copies of the generated assets for the app (app/img/).
-# Coins: 640px PNG with transparency. Backgrounds: 1080px-wide JPEG. Icons: 180/192/512.
+# Coins: 640px PNG with transparency. Backgrounds: 1080px-wide JPEG. Icons: 180/192/512 plus a padded 512 maskable icon.
 cd "$(dirname "$0")"
 OUT=../app/img
 mkdir -p $OUT
@@ -14,4 +14,6 @@ done
 for s in 180 192 512; do
   sips -z $s $s generated/app-icon.png --out $OUT/icon-$s.png >/dev/null && echo "ok  icon-$s.png"
 done
+# Android crops icons to a circle, so the maskable copy has extra yellow around the coin.
+sips -z 512 512 generated/app-icon-maskable.png --out $OUT/icon-maskable-512.png >/dev/null && echo "ok  icon-maskable-512.png"
 du -sh $OUT
